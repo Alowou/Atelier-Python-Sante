@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atelier Python Santé et Finance</title>
-<meta name="claude:search" content="Plateforme d'entraînement à Python et pandas sur des bases fictives de santé et de crédit bancaire, qui s'exécute dans le navigateur. On choisit une base, on écrit du code pandas, on range la réponse dans une variable et on la fait vérifier, avec indice et solution commentée. Mise en page sobre noir et blanc avec accent vermillon, liste de défis par niveau, éditeur et description des tables.">
+<title>Atelier SQL Santé</title>
+<meta name="claude:search" content="Plateforme d'entraînement au SQL sur des bases de santé fictives, qui s'exécute dans le navigateur. On choisit une base (prévention en ville, hôpital, ménages au Togo, surveillance du paludisme, finance d'une mutuelle santé), on écrit une requête, on la lance et on la fait vérifier, avec indice et solution commentée. Mise en page sobre noir et blanc avec accent vermillon, liste de défis par niveau, éditeur et schéma des tables.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +32,7 @@ header p{margin:6px 0 0;max-width:62ch;opacity:.85}
 .prog span{font-size:15px}.prog strong{font-family:'Sofia Sans Condensed',sans-serif;font-size:34px;color:var(--acc)}
 .bar{height:8px;background:color-mix(in srgb,var(--bg) 25%,transparent);border-radius:4px;margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--acc);width:0}
-.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;max-width:1400px;margin:20px auto 0}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;max-width:1400px;margin:20px auto 0}
 .themes button{border:0;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--bg) 10%,transparent);color:var(--bg);text-align:left;padding:14px 16px;min-height:88px;display:grid;gap:2px;align-content:start}
 .themes button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
 .themes b{font-family:'Sofia Sans Condensed',sans-serif;font-size:22px}
@@ -43,8 +43,8 @@ header p{margin:6px 0 0;max-width:62ch;opacity:.85}
 </style>
 <header>
 <div class="top">
-<div><h1>Atelier Python <b>Santé et Finance</b></h1>
-<p>Apprendre Python et pandas sur des données de santé et de crédit. Six bases fictives (cinq en santé, une en banque), 100 défis du premier filtre aux fenêtres glissantes, avec indice, vérification automatique et solution commentée. Python tourne dans ton navigateur.</p></div>
+<div><h1>Atelier SQL <b>Santé</b></h1>
+<p>Apprendre le SQL sur des données de santé. Cinq bases fictives, 120 défis du premier SELECT aux fonctions de fenêtre, avec indice, vérification automatique et solution commentée. Tout tourne dans ton navigateur.</p></div>
 <div class="prog"><span><strong id="nOk">0</strong> défis réussis sur <span id="nTot">0</span></span><div class="bar"><i id="barI"></i></div></div>
 </div>
 <nav class="themes" id="themes" aria-label="Bases de données"></nav>
@@ -67,7 +67,7 @@ aside nav{display:grid;gap:4px}
 @media(max-width:760px){aside nav{max-height:260px;overflow:auto;border:1.5px solid var(--line);border-radius:12px;padding:6px}}
 </style>
 <main>
-<p id="status">Chargement de Python dans ton navigateur, environ 15 Mo la première fois…</p>
+<p id="status">Chargement du moteur SQL…</p>
 <aside><nav id="list" aria-label="Défis"></nav></aside>
 
 <style>
@@ -111,19 +111,19 @@ td.null{color:var(--mut);font-style:italic}
 <h2 id="eTitre">Bac à sable</h2>
 <span class="tag" id="eTag">Exploration libre</span>
 <p id="eTxt">Écris n'importe quelle requête sur la base pour explorer les données.</p>
-<details><summary>Les gestes de base en pandas, avec leur équivalent Stata</summary>
+<details><summary>Lire une requête dans l'ordre où SQL l'exécute</summary>
 <div class="steps">
-<div><b>df[condition]</b>Garder des lignes. Stata : keep if.</div>
-<div><b>df[['a', 'b']]</b>Garder des colonnes. Stata : keep a b.</div>
-<div><b>sort_values()</b>Trier. Stata : sort, gsort.</div>
-<div><b>groupby().agg()</b>Résumer par groupe. Stata : collapse.</div>
-<div><b>merge()</b>Fusionner deux tables. Stata : merge.</div>
-</div><p style="font-size:14px;color:var(--mut);margin:10px 0 0">Les tables sont déjà chargées en DataFrames, sous leur nom (par exemple patients). pd et np sont importés. Pour un défi, range ta réponse dans la variable resultat.</p></details>
+<div><b>FROM, JOIN</b>Quelles tables, et comment elles sont reliées.</div>
+<div><b>WHERE</b>Quelles lignes on garde, avant tout calcul.</div>
+<div><b>GROUP BY, HAVING</b>Comment on forme les groupes, et lesquels on garde.</div>
+<div><b>SELECT</b>Quelles colonnes et quels calculs on affiche.</div>
+<div><b>ORDER BY, LIMIT</b>Dans quel ordre, et combien de lignes.</div>
+</div></details>
 <div id="sol"><b>Solution commentée</b><pre id="solCode"></pre><p id="solTxt"></p></div>
 </div>
 <div class="ed">
-<header><span>Ton code</span><span>Python 3 · pandas</span></header>
-<label for="sql" class="sr" style="position:absolute;left:-9999px">Code Python</label>
+<header><span>Ta requête</span><span>SQLite</span></header>
+<label for="sql" class="sr" style="position:absolute;left:-9999px">Requête SQL</label>
 <textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
 <div class="btns">
 <button class="run" id="bRun">Lancer</button>
@@ -134,7 +134,7 @@ td.null{color:var(--mut);font-style:italic}
 </div>
 </div>
 <p id="msg" role="status"></p>
-<div id="res"><h3>Résultat <small id="resN"></small></h3><div id="resBody"><p class="empty">Lance ton code pour voir le résultat ici.</p></div><pre id="out" hidden></pre><img id="img" alt="Graphique produit par ton code" hidden style="max-width:100%;margin-top:10px;border:1.5px solid var(--line);border-radius:10px"></div>
+<div id="res"><h3>Résultat <small id="resN"></small></h3><div id="resBody"><p class="empty">Lance ta requête pour voir le résultat ici.</p></div></div>
 </section>
 
 <style>
@@ -157,203 +157,16 @@ td.null{color:var(--mut);font-style:italic}
 </style>
 <aside id="schema">
 <h3>Tables et colonnes</h3>
-<p>Chaque table est un DataFrame déjà chargé. Clique sur un nom pour l'insérer dans ton code. « réf. » signale une colonne qui renvoie à une autre table.</p>
+<p>Clique sur un nom pour l'insérer dans ta requête. « clé » signale la clé primaire, « réf. » une clé étrangère vers une autre table.</p>
 <label for="q" style="position:absolute;left:-9999px">Chercher une table ou une colonne</label>
 <input id="q" type="search" placeholder="Chercher une table ou une colonne">
 <div id="tabs"></div>
-<div class="foot"><button id="bReset">Recharger la base</button><button id="bClear">Effacer ma progression</button></div>
+<div class="foot"><button id="bReset">Remettre la base à zéro</button><button id="bClear">Effacer ma progression</button></div>
 <p class="note">Données inventées pour l'apprentissage. Les noms de lieux, les codes d'actes et les chiffres ne décrivent aucune situation réelle.</p>
 </aside>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-asm.js"></script>
-<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
-<script type="text/plain" id="helper">import ast, difflib, io, json, math, re, sys, traceback
-import numpy as np
-import pandas as pd
-
-BASE = {}
-
-def _charger(brut):
-    # brut : texte JSON {table: [colonnes, lignes]} produit par le générateur de la page
-    BASE.clear()
-    for nom, (cols, lignes) in json.loads(brut).items():
-        BASE[nom] = pd.DataFrame(lignes, columns=cols)
-    return json.dumps({t: len(df) for t, df in BASE.items()})
-
-def _espace():
-    g = {"pd": pd, "np": np}
-    for nom, df in BASE.items():
-        g[nom] = df.copy()
-    return g
-
-def _lancer(code):
-    # Exécute le code et renvoie (espace, valeur affichée, sortie texte)
-    g = _espace()
-    tampon = io.StringIO()
-    ancien = sys.stdout
-    sys.stdout = tampon
-    try:
-        arbre = ast.parse(code, "<cellule>", "exec")
-        dernier = None
-        if arbre.body and isinstance(arbre.body[-1], ast.Expr):
-            dernier = ast.Expression(arbre.body.pop().value)
-        exec(compile(arbre, "<cellule>", "exec"), g)
-        valeur = None
-        if dernier is not None:
-            valeur = eval(compile(dernier, "<cellule>", "eval"), g)
-    finally:
-        sys.stdout = ancien
-    if "resultat" in g:
-        valeur = g["resultat"]
-    return g, valeur, tampon.getvalue()
-
-def _tableau(x):
-    # Met n'importe quel résultat sous forme de DataFrame à colonnes simples
-    if isinstance(x, pd.DataFrame):
-        df = x.copy()
-        idx = df.index
-        if not (idx.name is None and idx.nlevels == 1 and pd.api.types.is_integer_dtype(idx)):
-            df = df.reset_index()
-    elif isinstance(x, pd.Series):
-        idx = x.index
-        if idx.name is None and idx.nlevels == 1 and pd.api.types.is_integer_dtype(idx):
-            df = x.reset_index(drop=True).to_frame(name=x.name if x.name is not None else "valeur")
-        else:
-            df = x.reset_index()
-    elif isinstance(x, (list, tuple, np.ndarray, pd.Index)):
-        df = pd.DataFrame({"valeur": list(x)})
-    else:
-        df = pd.DataFrame({"valeur": [x]})
-    df.columns = [" / ".join(map(str, c)) if isinstance(c, tuple) else str(c) for c in df.columns]
-    return df
-
-def _cellule(v):
-    if v is None:
-        return "∅"
-    if isinstance(v, (bool, np.bool_)):
-        return str(int(v))
-    if isinstance(v, (int, float, np.integer, np.floating)):
-        f = float(v)
-        if math.isnan(f):
-            return "∅"
-        t = ("%.2f" % round(f, 2)).rstrip("0").rstrip(".")
-        return "0" if t in ("-0", "0", "") else t
-    if v is pd.NaT:
-        return "∅"
-    return str(v)
-
-def _lignes(df):
-    return [[_cellule(v) for v in ligne] for ligne in df.astype(object).itertuples(index=False, name=None)]
-
-def _affichage(valeur):
-    if valeur is None:
-        return None
-    df = _tableau(valeur)
-    n = len(df)
-    vue = df.head(500).astype(object).where(df.head(500).notna(), None)
-    lignes = []
-    for ligne in vue.itertuples(index=False, name=None):
-        lignes.append([v.item() if isinstance(v, np.generic) else (v if isinstance(v, (int, float, str)) or v is None else str(v)) for v in ligne])
-    return {"columns": list(df.columns), "rows": lignes, "n": n}
-
-def _image():
-    if "matplotlib.pyplot" not in sys.modules:
-        return None
-    import base64
-    import matplotlib.pyplot as plt
-    if not plt.get_fignums():
-        return None
-    b = io.BytesIO()
-    plt.gcf().savefig(b, format="png", dpi=110, bbox_inches="tight")
-    plt.close("all")
-    return base64.b64encode(b.getvalue()).decode()
-
-def _message(e):
-    # Message court : numéro de ligne dans la cellule, type et texte de l'erreur
-    ligne = getattr(e, "lineno", None) if isinstance(e, SyntaxError) else None
-    if ligne is None:
-        cadres = [f for f in traceback.extract_tb(e.__traceback__) if f.filename == "<cellule>"]
-        ligne = cadres[-1].lineno if cadres else None
-    texte = "".join(traceback.format_exception_only(type(e), e)).strip().splitlines()[-1]
-    return ("Ligne %d. " % ligne if ligne else "") + texte
-
-def _proche(mot, noms):
-    r = difflib.get_close_matches(str(mot), list(noms), n=1, cutoff=0.6)
-    return r[0] if r else None
-
-def _piste(e):
-    # Traduit les erreurs fréquentes en conseil, avec le nom le plus proche
-    colonnes = sorted({c for df in BASE.values() for c in df.columns})
-    tables = sorted(BASE)
-    msg = str(e)
-    if isinstance(e, KeyError):
-        cle = e.args[0] if e.args else ""
-        p = _proche(cle, colonnes)
-        return "La colonne « %s » n'existe pas dans cette table.%s Les noms tiennent compte des accents et des majuscules." % (cle, " Voulais-tu dire « %s » ?" % p if p else "")
-    if isinstance(e, NameError):
-        m = re.search(r"name '([^']+)'", msg)
-        nom = m.group(1) if m else ""
-        p = _proche(nom, tables + ["pd", "np", "resultat"])
-        return "L'objet « %s » n'existe pas.%s Vérifie l'orthographe, ou crée-le sur une ligne avant de l'utiliser. Les tables disponibles sont %s." % (nom, " Voulais-tu dire « %s » ?" % p if p else "", ", ".join(tables))
-    if isinstance(e, AttributeError):
-        m = re.search(r"has no attribute '([^']+)'", msg)
-        nom = m.group(1) if m else ""
-        if nom in colonnes:
-            return "« %s » est une colonne : écris table['%s'] avec des crochets et des guillemets." % (nom, nom)
-        p = _proche(nom, [x for x in dir(pd.DataFrame) + dir(pd.Series) if not x.startswith("_")])
-        return "Cette méthode n'existe pas.%s" % (" Voulais-tu dire « %s » ?" % p if p else "")
-    if isinstance(e, IndentationError):
-        return "Les lignes d'un même bloc doivent commencer au même niveau. Retire les espaces en trop en début de ligne."
-    if isinstance(e, SyntaxError):
-        if "never closed" in msg or "unexpected EOF" in msg:
-            return "Une parenthèse, un crochet ou un guillemet n'est pas fermé. Compte les ( et les ) de la ligne indiquée."
-        if "'=' " in msg or "Maybe you meant '=='" in msg:
-            return "Pour comparer, écris == (deux signes égal). Un seul = sert à créer une variable."
-        return "Vérifie les parenthèses, les crochets, les guillemets et les virgules autour de la ligne indiquée."
-    if isinstance(e, TypeError) and ("not supported between" in msg or "unsupported operand" in msg or "can only concatenate" in msg):
-        return "Tu mélanges du texte et des nombres. Convertis la colonne avec .astype(int) ou .astype(float), et les dates avec pd.to_datetime()."
-    if isinstance(e, ValueError) and "truth value of a Series is ambiguous" in msg:
-        return "Pour combiner des conditions, utilise & (et) ou | (ou), pas and ni or, et mets chaque condition entre parenthèses."
-    if isinstance(e, ValueError) and "identically-labeled" in msg:
-        return "Les deux séries n'ont pas les mêmes étiquettes. Fusionne d'abord les tables avec merge(), ou compare des colonnes d'une même table."
-    if isinstance(e, ZeroDivisionError):
-        return "Une division par zéro. Vérifie que le dénominateur n'est pas vide après ton filtre."
-    if "merge" in msg.lower() or "No common columns" in msg:
-        return "Précise la colonne commune avec on='nom_de_colonne'."
-    return "Relis la ligne indiquée, puis affiche le résultat intermédiaire (par exemple table.head()) pour voir où ça coince."
-
-def _executer(code):
-    try:
-        g, valeur, sortie = _lancer(code)
-        return json.dumps({"ok": True, "sortie": sortie, "table": _affichage(valeur), "image": _image()}, default=str)
-    except Exception as e:
-        return json.dumps({"ok": False, "erreur": _message(e), "piste": _piste(e)})
-
-def _verifier(code, solution, ordre):
-    try:
-        g, valeur, sortie = _lancer(code)
-    except Exception as e:
-        return json.dumps({"verdict": "erreur", "erreur": _message(e), "piste": _piste(e)})
-    if "resultat" not in g:
-        return json.dumps({"verdict": "absent", "sortie": sortie, "table": _affichage(valeur)}, default=str)
-    _, attendu, _ = _lancer(solution)
-    a, b = _tableau(valeur), _tableau(attendu)
-    rep = {"sortie": sortie, "table": _affichage(valeur), "image": _image()}
-    if a.shape[1] != b.shape[1]:
-        rep.update(verdict="colonnes", obtenu=a.shape[1], attendu=b.shape[1])
-    elif len(a) != len(b):
-        rep.update(verdict="lignes", obtenu=len(a), attendu=len(b))
-    else:
-        la, lb = _lignes(a), _lignes(b)
-        if la == lb or (not ordre and sorted(la) == sorted(lb)):
-            rep["verdict"] = "ok"
-        elif sorted(la) == sorted(lb):
-            rep["verdict"] = "ordre"
-        else:
-            rep["verdict"] = "valeurs"
-    return json.dumps(rep, default=str)
-</script>
 <script>
 // Génère la base fictive « Santé Ouest » dans une base sql.js
 function buildVille(SQL){
@@ -559,163 +372,178 @@ CREATE TABLE remboursements(remboursement_id INTEGER PRIMARY KEY,adherent_id INT
   db.run('CREATE INDEX ix_cot_adh ON cotisations(adherent_id);CREATE INDEX ix_rem_adh ON remboursements(adherent_id)');
   db.run('COMMIT');return db}
 
+// Thèmes, descriptions des colonnes et défis (n = niveau, o = ordre exigé)
+const THEMES=[
+{id:'ville',nom:'Prévention en ville',build:'buildVille',accroche:'Soins de ville façon SNDS : professionnels libéraux, patients, actes et bilans de prévention, de 2022 à 2025.',
+desc:{communes:['Les communes du territoire',{commune_id:'Identifiant de la commune',nom:'Nom de la commune',region:'Région',population:'Nombre d\'habitants',densite_medicale:'Médecins généralistes pour 10 000 habitants',defavorisation:'Quintile de défavorisation, de 1 (favorisée) à 5 (très défavorisée)',rurale:'1 si la commune est rurale, 0 sinon'}],
+professionnels:['Les professionnels de santé libéraux',{pro_id:'Identifiant du professionnel',profession:'Profession',sexe:'F ou H',annee_naissance:'Année de naissance',commune_id:'Commune d\'exercice (réf. communes)',mode_exercice:'seul, cabinet de groupe ou MSP',adherent_cpts:'1 si adhérent à une CPTS',date_installation:'Date d\'installation'}],
+patients:['Les patients (quelques sexes et médecins traitants manquants)',{patient_id:'Identifiant pseudonymisé',sexe:'F, H ou vide',date_naissance:'Date de naissance',commune_id:'Commune de résidence (réf. communes)',css:'1 si bénéficiaire de la complémentaire santé solidaire',ald:'1 si en affection de longue durée',medecin_traitant_id:'Médecin traitant déclaré (réf. professionnels), vide si aucun'}],
+nomenclature_actes:['Le catalogue des actes (codes inventés)',{code_acte:'Code de l\'acte',libelle:'Libellé',type:'consultation, prévention, vaccination, dépistage, examen ou soin',tarif:'Tarif en euros'}],
+actes:['Les actes facturés : un acte = une ligne',{acte_id:'Identifiant de l\'acte',patient_id:'Patient (réf. patients)',pro_id:'Professionnel qui a réalisé l\'acte (réf. professionnels)',date_acte:'Date de l\'acte',code_acte:'Code (réf. nomenclature_actes), BPV = bilan de prévention',montant:'Montant facturé en euros',montant_rembourse:'Montant remboursé par l\'Assurance maladie'}]},
+defis:[
+{n:1,t:'Les professions de la base',e:'Affiche la liste des professions présentes, sans doublon, par ordre alphabétique.',h:'Le mot DISTINCT supprime les doublons.',s:"SELECT DISTINCT profession\nFROM professionnels\nORDER BY profession;",o:1,x:'FROM choisit la table, SELECT DISTINCT garde chaque profession une seule fois, ORDER BY trie.'},
+{n:1,t:'Les communes les plus défavorisées',e:'Affiche le nom et la densité médicale des communes du quintile de défavorisation 5, de la plus faible densité à la plus forte.',h:'Filtre avec WHERE defavorisation = 5.',s:"SELECT nom, densite_medicale\nFROM communes\nWHERE defavorisation = 5\nORDER BY densite_medicale;",o:1,x:'WHERE garde les communes du dernier quintile, ORDER BY les classe par densité croissante.'},
+{n:1,t:'Le catalogue de la prévention',e:'Affiche le code, le libellé et le tarif des actes de type prévention, vaccination ou dépistage.',h:'IN (\'prévention\', ...) évite d\'enchaîner les OR.',s:"SELECT code_acte, libelle, tarif\nFROM nomenclature_actes\nWHERE type IN ('prévention', 'vaccination', 'dépistage');",x:'IN teste l\'appartenance à une liste de valeurs.'},
+{n:1,t:'Sans médecin traitant',e:'Combien de patients n\'ont pas de médecin traitant déclaré ?',h:'Une valeur manquante se teste avec IS NULL, jamais avec = NULL.',s:"SELECT COUNT(*)\nFROM patients\nWHERE medecin_traitant_id IS NULL;",x:'NULL n\'est égal à rien, pas même à NULL. IS NULL est la seule façon de le repérer.'},
+{n:2,t:'Les effectifs par profession',e:'Affiche chaque profession et son nombre de professionnels, de la plus nombreuse à la moins nombreuse.',h:'GROUP BY profession, puis COUNT(*).',s:"SELECT profession, COUNT(*) AS effectif\nFROM professionnels\nGROUP BY profession\nORDER BY effectif DESC;",o:1,x:'GROUP BY forme un groupe par profession, COUNT(*) compte les lignes de chaque groupe.'},
+{n:2,t:'La part de patients en CSS',e:'Quel pourcentage de patients bénéficie de la complémentaire santé solidaire ? Arrondis à une décimale.',h:'La moyenne d\'une variable 0/1 est une proportion.',s:"SELECT ROUND(100.0 * AVG(css), 1) AS pct_css\nFROM patients;",x:'AVG(css) donne la proportion de 1. On multiplie par 100.0, avec un point, pour garder les décimales.'},
+{n:2,t:'Les bilans par année',e:'Affiche, pour chaque année, le nombre de bilans de prévention (code BPV), par année croissante.',h:'strftime(\'%Y\', date_acte) extrait l\'année.',s:"SELECT strftime('%Y', date_acte) AS annee, COUNT(*) AS bilans\nFROM actes\nWHERE code_acte = 'BPV'\nGROUP BY annee\nORDER BY annee;",o:1,x:'WHERE agit avant le regroupement : on ne garde que les bilans, puis on compte par année.'},
+{n:2,t:'Les professionnels les plus actifs',e:'Affiche le pro_id et le nombre de bilans des professionnels qui en ont réalisé au moins 5, du plus grand nombre au plus petit, puis par pro_id.',h:'Un filtre sur un résultat de COUNT se met dans HAVING.',s:"SELECT pro_id, COUNT(*) AS bilans\nFROM actes\nWHERE code_acte = 'BPV'\nGROUP BY pro_id\nHAVING COUNT(*) >= 5\nORDER BY bilans DESC, pro_id;",o:1,x:'WHERE filtre les lignes avant le regroupement, HAVING filtre les groupes après.'},
+{n:3,t:'Qui fait les bilans ?',e:'Affiche chaque profession et le nombre de bilans réalisés, du plus grand au plus petit.',h:'La profession est dans professionnels, les bilans dans actes : relie-les par pro_id.',s:"SELECT p.profession, COUNT(*) AS bilans\nFROM actes a\nJOIN professionnels p ON p.pro_id = a.pro_id\nWHERE a.code_acte = 'BPV'\nGROUP BY p.profession\nORDER BY bilans DESC;",o:1,x:'JOIN rattache à chaque acte la ligne du professionnel qui l\'a réalisé.'},
+{n:3,t:'Les médecins sans aucun bilan',e:'Combien de médecins généralistes n\'ont réalisé aucun bilan de prévention ?',h:'LEFT JOIN avec la condition BPV dans le ON, puis garde les lignes sans correspondance.',s:"SELECT COUNT(*)\nFROM professionnels p\nLEFT JOIN actes a\n  ON a.pro_id = p.pro_id AND a.code_acte = 'BPV'\nWHERE p.profession = 'médecin généraliste'\n  AND a.acte_id IS NULL;",x:'Le LEFT JOIN garde tous les médecins. Ceux sans bilan ont des colonnes d\'actes vides, que IS NULL repère. NOT EXISTS donne le même résultat.'},
+{n:3,t:'La dépense remboursée par région',e:'Affiche, pour 2025, le total remboursé par région de résidence du patient, arrondi à l\'euro, du plus grand au plus petit.',h:'Trois tables : actes, patients, communes.',s:"SELECT c.region, ROUND(SUM(a.montant_rembourse)) AS rembourse\nFROM actes a\nJOIN patients pa ON pa.patient_id = a.patient_id\nJOIN communes c ON c.commune_id = pa.commune_id\nWHERE a.date_acte BETWEEN '2025-01-01' AND '2025-12-31'\nGROUP BY c.region\nORDER BY rembourse DESC;",o:1,x:'On remonte de l\'acte au patient, puis du patient à sa commune, pour connaître la région.'},
+{n:4,t:'Avant et après le dispositif',e:'Pour chaque année, affiche deux colonnes : le nombre de bilans (BPV) et le nombre des autres actes de vaccination ou de dépistage. Par année croissante.',h:'SUM(CASE WHEN ... THEN 1 ELSE 0 END) compte sous condition.',s:"SELECT strftime('%Y', a.date_acte) AS annee,\n  SUM(CASE WHEN n.type = 'prévention' THEN 1 ELSE 0 END) AS bilans,\n  SUM(CASE WHEN n.type IN ('vaccination', 'dépistage') THEN 1 ELSE 0 END) AS autres\nFROM actes a\nJOIN nomenclature_actes n ON n.code_acte = a.code_acte\nGROUP BY annee\nORDER BY annee;",o:1,x:'Le CASE transforme chaque ligne en 1 ou 0 selon sa catégorie, et SUM additionne. C\'est un tableau croisé en SQL.'},
+{n:4,t:'Le gradient social du recours',e:'Pour chaque quintile de défavorisation, affiche le pourcentage de patients ayant eu au moins un bilan, arrondi à une décimale, par quintile croissant.',h:'Mets la condition BPV dans le ON du LEFT JOIN, pas dans le WHERE, sinon tu perds les patients sans bilan.',s:"SELECT c.defavorisation,\n  ROUND(100.0 * COUNT(DISTINCT a.patient_id) / COUNT(DISTINCT p.patient_id), 1) AS pct_bilan\nFROM patients p\nJOIN communes c ON c.commune_id = p.commune_id\nLEFT JOIN actes a\n  ON a.patient_id = p.patient_id AND a.code_acte = 'BPV'\nGROUP BY c.defavorisation\nORDER BY c.defavorisation;",o:1,x:'COUNT(DISTINCT a.patient_id) ignore les NULL du LEFT JOIN : il ne compte que les patients avec bilan. Le recours baisse quand la défavorisation monte.'},
+{n:4,t:'Le champion de chaque région',e:'Pour chaque région d\'exercice, affiche le professionnel qui a réalisé le plus de bilans (région, pro_id, profession, bilans). En cas d\'égalité, garde le plus petit pro_id. Trie par région.',h:'ROW_NUMBER() OVER (PARTITION BY region ORDER BY ...) numérote dans chaque région.',s:"WITH t AS (\n  SELECT c.region, p.pro_id, p.profession, COUNT(*) AS bilans,\n    ROW_NUMBER() OVER (PARTITION BY c.region ORDER BY COUNT(*) DESC, p.pro_id) AS rang\n  FROM actes a\n  JOIN professionnels p ON p.pro_id = a.pro_id\n  JOIN communes c ON c.commune_id = p.commune_id\n  WHERE a.code_acte = 'BPV'\n  GROUP BY c.region, p.pro_id, p.profession\n)\nSELECT region, pro_id, profession, bilans\nFROM t\nWHERE rang = 1\nORDER BY region;",o:1,x:'La fonction de fenêtre classe les professionnels dans chaque région sans fusionner les lignes. On garde ensuite le rang 1.'},
+{n:4,t:'MSP ou exercice seul',e:'Pour les médecins généralistes, affiche le mode d\'exercice et le nombre moyen de bilans par médecin, en comptant ceux qui n\'en font aucun. Arrondis à deux décimales, du plus grand au plus petit.',h:'Compte d\'abord les bilans de chaque médecin avec un LEFT JOIN, puis fais la moyenne par mode.',s:"WITH m AS (\n  SELECT p.pro_id, p.mode_exercice, COUNT(a.acte_id) AS bilans\n  FROM professionnels p\n  LEFT JOIN actes a ON a.pro_id = p.pro_id AND a.code_acte = 'BPV'\n  WHERE p.profession = 'médecin généraliste'\n  GROUP BY p.pro_id, p.mode_exercice\n)\nSELECT mode_exercice, ROUND(AVG(bilans), 2) AS moyenne\nFROM m\nGROUP BY mode_exercice\nORDER BY moyenne DESC;",o:1,x:'Sans le LEFT JOIN, les médecins à zéro bilan disparaîtraient et la moyenne serait gonflée. Attention, c\'est une association, pas un effet de la MSP.'}]},
 
-// Base « Banque et crédit » : prêts aux particuliers, données fictives
-function buildBanque(SQL){
-  const{r,ri,pick}=rng(4242),db=new SQL.Database();
-  db.run(`CREATE TABLE clients(client_id INTEGER PRIMARY KEY,sexe TEXT,age INTEGER,region TEXT,categorie_pro TEXT,revenu_mensuel REAL,anciennete_banque INTEGER);
-CREATE TABLE prets(pret_id INTEGER PRIMARY KEY,client_id INTEGER REFERENCES clients,date_octroi TEXT,objet TEXT,montant REAL,duree_mois INTEGER,taux_annuel REAL,mensualite REAL,statut TEXT);
-CREATE TABLE echeances(echeance_id INTEGER PRIMARY KEY,pret_id INTEGER REFERENCES prets,date_echeance TEXT,montant_du REAL,montant_paye REAL,jours_retard INTEGER);`);
-  db.run('BEGIN');
-  const cats=[['cadre',4200],['employé',2100],['ouvrier',1850],['indépendant',2900],['retraité',1900],['étudiant',800]];
-  const cl=[];for(let i=1;i<=1500;i++){const age=ri(19,82),c=age>66?cats[4]:age<25&&r()<.5?cats[5]:pick(cats.slice(0,4));
-    cl.push([i,r()<.5?'F':'H',age,pick(['Littoral','Bocage','Vallée','Métropole']),c[0],Math.round(c[1]*(.6+r()*.9)/10)*10,ri(0,Math.min(30,age-18))])}
-  insert(db,'clients',cl);
-  const pr=[],ech=[];let pid=1,eid=1;const END=2025*12+11;
-  for(const c of cl){const n=r()<.25?0:r()<.8?1:2;
-    for(let k=0;k<n;k++){const obj=c[4]==='étudiant'?'études':pick(['immobilier','auto','auto','consommation','consommation','travaux']);
-      const P={immobilier:[80000,320000,180,300,3.1],auto:[6000,35000,24,72,5.2],consommation:[1500,20000,12,60,6.9],travaux:[3000,40000,24,120,4.8],'études':[5000,30000,48,96,1.9]}[obj];
-      const montant=Math.round(ri(P[0],P[1])/100)*100,duree=Math.round(ri(P[2],P[3])/12)*12,y=ri(2021,2025),m=ri(1,12),t0=y*12+m-1;
-      const taux=Math.round((P[4]+(y-2021)*.35+(r()-.3)*1.2)*100)/100,i=taux/1200;
-      const mens=Math.round(montant*i/(1-Math.pow(1+i,-duree))*100)/100;
-      const ratio=mens/c[5],p=Math.min(.6,.015+Math.max(0,ratio-.3)*.9+(c[4]==='étudiant'||c[4]==='ouvrier'?.04:0)+(c[6]<2?.03:0));
-      const def=r()<p,kdef=def?ri(3,Math.max(3,Math.min(duree,END-t0))):null;
-      const last=Math.min(t0+duree,END);let st='en cours';
-      for(let t=t0+1;t<=last;t++){const mo=t-t0;let paye=mens,ret=r()<.06?ri(1,20):0;
-        if(def&&mo>=kdef){paye=0;ret=(t-(t0+kdef))*30+ri(5,25)}
-        ech.push([eid++,pid,`${Math.floor(t/12)}-${pad2(t%12+1)}-05`,mens,paye,ret])}
-      if(def&&t0+kdef<=END)st='défaut';else if(t0+duree<=END)st='remboursé';
-      pr.push([pid++,c[0],`${y}-${pad2(m)}-${pad2(ri(1,28))}`,obj,montant,duree,taux,mens,st])}}
-  insert(db,'prets',pr);insert(db,'echeances',ech);
-  db.run('CREATE INDEX ix_pret_client ON prets(client_id);CREATE INDEX ix_ech_pret ON echeances(pret_id)');
-  db.run('COMMIT');return db}
+{id:'hopital',nom:'Hôpital',build:'buildHopital',accroche:'Séjours hospitaliers façon PMSI : établissements, diagnostics, durées, coûts et actes, de 2023 à 2025.',
+desc:{etablissements:['Les établissements de santé',{etab_id:'Identifiant',nom:'Nom',statut:'public ou privé',region:'Région',lits:'Nombre de lits'}],
+patients:['Les patients hospitalisés',{patient_id:'Identifiant pseudonymisé',sexe:'F ou H',annee_naissance:'Année de naissance',region:'Région de résidence'}],
+diagnostics:['Les diagnostics principaux (CIM-10)',{code_cim:'Code CIM-10',libelle:'Libellé',chapitre:'Grand chapitre'}],
+sejours:['Les séjours : un séjour = une ligne',{sejour_id:'Identifiant du séjour',patient_id:'Patient (réf. patients)',etab_id:'Établissement (réf. etablissements)',date_entree:'Date d\'entrée',date_sortie:'Date de sortie',code_cim:'Diagnostic principal (réf. diagnostics)',mode_entree:'urgences ou programmé',mode_sortie:'domicile, transfert ou décès',cout:'Coût du séjour en euros'}],
+actes_hospitaliers:['Les actes réalisés pendant les séjours',{acte_id:'Identifiant',sejour_id:'Séjour (réf. sejours)',libelle:'Libellé de l\'acte',date_acte:'Date de l\'acte'}]},
+defis:[
+{n:1,t:'Les établissements privés',e:'Affiche le nom et le nombre de lits des établissements privés, du plus grand au plus petit.',h:'WHERE statut = \'privé\'.',s:"SELECT nom, lits\nFROM etablissements\nWHERE statut = 'privé'\nORDER BY lits DESC;",o:1,x:'Un filtre simple, puis un tri décroissant.'},
+{n:1,t:'Les longs séjours',e:'Combien de séjours ont duré plus de 15 jours ?',h:'julianday(date_sortie) - julianday(date_entree) donne la durée en jours.',s:"SELECT COUNT(*)\nFROM sejours\nWHERE julianday(date_sortie) - julianday(date_entree) > 15;",x:'SQLite stocke les dates en texte. julianday les convertit en nombre de jours pour les soustraire.'},
+{n:1,t:'Les décès hospitaliers',e:'Combien de séjours se sont terminés par un décès ?',h:'Regarde la colonne mode_sortie.',s:"SELECT COUNT(*)\nFROM sejours\nWHERE mode_sortie = 'décès';",x:'COUNT(*) compte les lignes qui passent le filtre.'},
+{n:2,t:'Urgences ou programmé',e:'Affiche le mode d\'entrée et le nombre de séjours correspondants.',h:'GROUP BY mode_entree.',s:"SELECT mode_entree, COUNT(*) AS sejours\nFROM sejours\nGROUP BY mode_entree;",x:'Un groupe par mode d\'entrée, un comptage par groupe.'},
+{n:2,t:'La durée moyenne par diagnostic',e:'Affiche chaque code CIM et sa durée moyenne de séjour en jours, arrondie à une décimale, de la plus longue à la plus courte, puis par code.',h:'AVG sur la différence des julianday.',s:"SELECT code_cim,\n  ROUND(AVG(julianday(date_sortie) - julianday(date_entree)), 1) AS dms\nFROM sejours\nGROUP BY code_cim\nORDER BY dms DESC, code_cim;",o:1,x:'La durée moyenne de séjour (DMS) est un indicateur classique de l\'activité hospitalière.'},
+{n:2,t:'Le coût par établissement',e:'Affiche l\'etab_id et le coût total des séjours, du plus élevé au plus faible.',h:'SUM(cout).',s:"SELECT etab_id, SUM(cout) AS cout_total\nFROM sejours\nGROUP BY etab_id\nORDER BY cout_total DESC;",o:1,x:'SUM additionne les coûts de chaque groupe.'},
+{n:3,t:'Le coût moyen par chapitre',e:'Affiche chaque chapitre de la CIM et le coût moyen d\'un séjour, arrondi à l\'euro, du plus cher au moins cher.',h:'Le chapitre est dans diagnostics.',s:"SELECT d.chapitre, ROUND(AVG(s.cout)) AS cout_moyen\nFROM sejours s\nJOIN diagnostics d ON d.code_cim = s.code_cim\nGROUP BY d.chapitre\nORDER BY cout_moyen DESC;",o:1,x:'La jointure apporte le chapitre, le regroupement se fait dessus.'},
+{n:3,t:'Les séjours sans acte',e:'Combien de séjours n\'ont aucun acte hospitalier enregistré ?',h:'NOT EXISTS (SELECT 1 FROM actes_hospitaliers ...).',s:"SELECT COUNT(*)\nFROM sejours s\nWHERE NOT EXISTS (\n  SELECT 1 FROM actes_hospitaliers a\n  WHERE a.sejour_id = s.sejour_id\n);",x:'NOT EXISTS garde les séjours pour lesquels la sous-requête ne trouve aucune ligne.'},
+{n:3,t:'Fractures du fémur après 80 ans',e:'Combien de patients différents ont été hospitalisés pour une fracture du fémur (S72) à 80 ans ou plus, l\'âge étant calculé à l\'année d\'entrée ?',h:'Âge = année de date_entree moins annee_naissance. Pense à COUNT(DISTINCT ...).',s:"SELECT COUNT(DISTINCT s.patient_id)\nFROM sejours s\nJOIN patients p ON p.patient_id = s.patient_id\nWHERE s.code_cim = 'S72'\n  AND CAST(strftime('%Y', s.date_entree) AS INTEGER) - p.annee_naissance >= 80;",x:'Un patient peut avoir plusieurs séjours. DISTINCT évite de le compter deux fois.'},
+{n:4,t:'Les réhospitalisations à 30 jours',e:'Combien de séjours sont suivis d\'un nouveau séjour du même patient qui commence au plus 30 jours après la sortie ?',h:'LEAD(date_entree) OVER (PARTITION BY patient_id ORDER BY date_entree) donne l\'entrée suivante.',s:"WITH s AS (\n  SELECT sejour_id, date_sortie,\n    LEAD(date_entree) OVER (PARTITION BY patient_id ORDER BY date_entree) AS entree_suivante\n  FROM sejours\n)\nSELECT COUNT(*)\nFROM s\nWHERE julianday(entree_suivante) - julianday(date_sortie) BETWEEN 0 AND 30;",x:'LEAD lit la ligne suivante dans le parcours du patient. Les réhospitalisations précoces sont un indicateur de qualité des soins.'},
+{n:4,t:'Le diagnostic phare de chaque établissement',e:'Pour chaque établissement, affiche son nom, le code CIM le plus fréquent et son nombre de séjours. En cas d\'égalité, garde le code le plus petit dans l\'ordre alphabétique. Trie par nom.',h:'Compte par établissement et code, puis numérote avec ROW_NUMBER.',s:"WITH t AS (\n  SELECT e.nom, s.code_cim, COUNT(*) AS n,\n    ROW_NUMBER() OVER (PARTITION BY e.etab_id ORDER BY COUNT(*) DESC, s.code_cim) AS rang\n  FROM sejours s\n  JOIN etablissements e ON e.etab_id = s.etab_id\n  GROUP BY e.etab_id, e.nom, s.code_cim\n)\nSELECT nom, code_cim, n\nFROM t\nWHERE rang = 1\nORDER BY nom;",o:1,x:'Le regroupement compte, la fenêtre classe dans chaque établissement.'},
+{n:4,t:'Les urgences mois par mois',e:'Pour 2025, affiche chaque mois (01 à 12), le nombre d\'entrées par les urgences et le cumul depuis janvier.',h:'SUM(COUNT(*)) OVER (ORDER BY mois) calcule un cumul.',s:"SELECT strftime('%m', date_entree) AS mois,\n  COUNT(*) AS urgences,\n  SUM(COUNT(*)) OVER (ORDER BY strftime('%m', date_entree)) AS cumul\nFROM sejours\nWHERE mode_entree = 'urgences'\n  AND date_entree BETWEEN '2025-01-01' AND '2025-12-31'\nGROUP BY mois\nORDER BY mois;",o:1,x:'La fenêtre s\'applique après le GROUP BY : elle additionne les comptes mensuels au fil des mois.'}]},
 
-const META=[{"id":"ville","nom":"Prévention en ville","build":"buildVille","accroche":"Soins de ville façon SNDS : professionnels libéraux, patients, actes et bilans de prévention, de 2022 à 2025.","desc":{"communes":["Les communes du territoire",{"commune_id":"Identifiant de la commune","nom":"Nom de la commune","region":"Région","population":"Nombre d'habitants","densite_medicale":"Médecins généralistes pour 10 000 habitants","defavorisation":"Quintile de défavorisation, de 1 (favorisée) à 5 (très défavorisée)","rurale":"1 si la commune est rurale, 0 sinon"}],"professionnels":["Les professionnels de santé libéraux",{"pro_id":"Identifiant du professionnel","profession":"Profession","sexe":"F ou H","annee_naissance":"Année de naissance","commune_id":"Commune d'exercice (réf. communes)","mode_exercice":"seul, cabinet de groupe ou MSP","adherent_cpts":"1 si adhérent à une CPTS","date_installation":"Date d'installation"}],"patients":["Les patients (quelques sexes et médecins traitants manquants)",{"patient_id":"Identifiant pseudonymisé","sexe":"F, H ou vide","date_naissance":"Date de naissance","commune_id":"Commune de résidence (réf. communes)","css":"1 si bénéficiaire de la complémentaire santé solidaire","ald":"1 si en affection de longue durée","medecin_traitant_id":"Médecin traitant déclaré (réf. professionnels), vide si aucun"}],"nomenclature_actes":["Le catalogue des actes (codes inventés)",{"code_acte":"Code de l'acte","libelle":"Libellé","type":"consultation, prévention, vaccination, dépistage, examen ou soin","tarif":"Tarif en euros"}],"actes":["Les actes facturés : un acte = une ligne",{"acte_id":"Identifiant de l'acte","patient_id":"Patient (réf. patients)","pro_id":"Professionnel qui a réalisé l'acte (réf. professionnels)","date_acte":"Date de l'acte","code_acte":"Code (réf. nomenclature_actes), BPV = bilan de prévention","montant":"Montant facturé en euros","montant_rembourse":"Montant remboursé par l'Assurance maladie"}]}},{"id":"hopital","nom":"Hôpital","build":"buildHopital","accroche":"Séjours hospitaliers façon PMSI : établissements, diagnostics, durées, coûts et actes, de 2023 à 2025.","desc":{"etablissements":["Les établissements de santé",{"etab_id":"Identifiant","nom":"Nom","statut":"public ou privé","region":"Région","lits":"Nombre de lits"}],"patients":["Les patients hospitalisés",{"patient_id":"Identifiant pseudonymisé","sexe":"F ou H","annee_naissance":"Année de naissance","region":"Région de résidence"}],"diagnostics":["Les diagnostics principaux (CIM-10)",{"code_cim":"Code CIM-10","libelle":"Libellé","chapitre":"Grand chapitre"}],"sejours":["Les séjours : un séjour = une ligne",{"sejour_id":"Identifiant du séjour","patient_id":"Patient (réf. patients)","etab_id":"Établissement (réf. etablissements)","date_entree":"Date d'entrée","date_sortie":"Date de sortie","code_cim":"Diagnostic principal (réf. diagnostics)","mode_entree":"urgences ou programmé","mode_sortie":"domicile, transfert ou décès","cout":"Coût du séjour en euros"}],"actes_hospitaliers":["Les actes réalisés pendant les séjours",{"acte_id":"Identifiant","sejour_id":"Séjour (réf. sejours)","libelle":"Libellé de l'acte","date_acte":"Date de l'acte"}]}},{"id":"togo","nom":"Ménages et santé au Togo","build":"buildTogo","accroche":"Enquête ménages fictive : épisodes de maladie, recours aux soins, dépenses de santé et assurance.","desc":{"regions":["Les régions",{"region_id":"Identifiant","nom":"Nom de la région"}],"menages":["Les ménages enquêtés",{"menage_id":"Identifiant du ménage","region_id":"Région (réf. regions)","milieu":"urbain ou rural","taille":"Nombre de membres","chef_sexe":"Sexe du chef de ménage","chef_age":"Âge du chef de ménage","quintile":"Quintile de niveau de vie, de 1 (plus pauvres) à 5","depense_annuelle":"Dépense totale annuelle du ménage en FCFA"}],"individus":["Les membres des ménages",{"individu_id":"Identifiant","menage_id":"Ménage (réf. menages)","sexe":"F ou H","age":"Âge en années","lien":"chef, conjoint ou enfant","assure":"1 si couvert par une assurance santé"}],"episodes":["Les épisodes de maladie des 12 derniers mois",{"episode_id":"Identifiant","individu_id":"Individu malade (réf. individus)","mois":"Mois de l'épisode","maladie":"Type de maladie","a_consulte":"1 si un recours aux soins a eu lieu","lieu":"Lieu de soins, vide si pas de recours","raison_non_recours":"Raison du non-recours, vide si recours","depense":"Dépense directe de santé en FCFA"}]}},{"id":"palu","nom":"Surveillance du paludisme","build":"buildPalu","accroche":"Notifications hebdomadaires fictives de 12 districts, de 2023 à 2025, avec campagnes de moustiquaires et stocks de tests.","desc":{"districts":["Les districts sanitaires",{"district_id":"Identifiant","nom":"Nom du district","zone":"côtière, forestière ou savane","population":"Population couverte"}],"notifications":["Les notifications : un district, une semaine = une ligne",{"district_id":"District (réf. districts)","annee":"Année","semaine":"Semaine de 1 à 52","tests_realises":"Tests de diagnostic réalisés","cas_confirmes":"Cas confirmés","deces":"Décès notifiés"}],"campagnes":["Les campagnes de distribution de moustiquaires",{"campagne_id":"Identifiant","district_id":"District (réf. districts)","date_debut":"Début de la campagne","moustiquaires":"Moustiquaires distribuées"}],"stocks_tdr":["Les stocks mensuels de tests rapides (TDR)",{"district_id":"District (réf. districts)","annee":"Année","mois":"Mois","tdr_recus":"Tests reçus","ruptures_jours":"Jours de rupture de stock"}]}},{"id":"mutuelle","nom":"Mutuelle santé (finance)","build":"buildMutuelle","accroche":"La finance d'une complémentaire santé fictive : formules, adhérents, cotisations, impayés et remboursements, de 2023 à 2025.","desc":{"agences":["Les agences de la mutuelle",{"agence_id":"Identifiant","ville":"Ville de l'agence","region":"Région"}],"formules":["Les formules de contrat",{"formule_id":"Identifiant","nom":"Essentiel, Confort ou Premium","cotisation_mensuelle":"Cotisation mensuelle en euros","plafond_annuel":"Plafond annuel de remboursement en euros","taux_remboursement":"Part des frais remboursée, entre 0 et 1"}],"adherents":["Les adhérents",{"adherent_id":"Identifiant","sexe":"F ou H","annee_naissance":"Année de naissance","agence_id":"Agence (réf. agences)","formule_id":"Formule souscrite (réf. formules)","date_adhesion":"Date d'adhésion","date_resiliation":"Date de résiliation, vide si toujours adhérent"}],"cotisations":["Les cotisations mensuelles appelées",{"cotisation_id":"Identifiant","adherent_id":"Adhérent (réf. adherents)","mois":"Mois appelé, au format AAAA-MM","montant":"Montant appelé en euros","statut":"payée, en retard ou impayée","date_paiement":"Date du paiement, vide si impayée"}],"remboursements":["Les remboursements de soins",{"remboursement_id":"Identifiant","adherent_id":"Adhérent (réf. adherents)","date_soin":"Date du soin","type_soin":"consultation, pharmacie, dentaire, optique ou hospitalisation","frais_reels":"Frais engagés en euros","montant_rembourse":"Montant remboursé par la mutuelle"}]}},{"id":"banque","nom":"Banque et crédit","build":"buildBanque","accroche":"Les crédits aux particuliers d'une banque fictive : clients, prêts, mensualités, échéances, retards et défauts, de 2021 à 2025.","desc":{"clients":["Les clients particuliers",{"client_id":"Identifiant","sexe":"F ou H","age":"Âge","region":"Région","categorie_pro":"Catégorie professionnelle","revenu_mensuel":"Revenu mensuel net en euros","anciennete_banque":"Années de relation avec la banque"}],"prets":["Les crédits accordés",{"pret_id":"Identifiant","client_id":"Client (réf. clients)","date_octroi":"Date d'octroi","objet":"immobilier, auto, consommation, travaux ou études","montant":"Capital emprunté en euros","duree_mois":"Durée en mois","taux_annuel":"Taux nominal annuel en %","mensualite":"Mensualité en euros","statut":"en cours, remboursé ou défaut"}],"echeances":["Les échéances mensuelles",{"echeance_id":"Identifiant","pret_id":"Prêt (réf. prets)","date_echeance":"Date de l'échéance","montant_du":"Montant dû","montant_paye":"Montant payé","jours_retard":"Jours de retard de paiement"}]}}];
+{id:'togo',nom:'Ménages et santé au Togo',build:'buildTogo',accroche:'Enquête ménages fictive : épisodes de maladie, recours aux soins, dépenses de santé et assurance.',
+desc:{regions:['Les régions',{region_id:'Identifiant',nom:'Nom de la région'}],
+menages:['Les ménages enquêtés',{menage_id:'Identifiant du ménage',region_id:'Région (réf. regions)',milieu:'urbain ou rural',taille:'Nombre de membres',chef_sexe:'Sexe du chef de ménage',chef_age:'Âge du chef de ménage',quintile:'Quintile de niveau de vie, de 1 (plus pauvres) à 5',depense_annuelle:'Dépense totale annuelle du ménage en FCFA'}],
+individus:['Les membres des ménages',{individu_id:'Identifiant',menage_id:'Ménage (réf. menages)',sexe:'F ou H',age:'Âge en années',lien:'chef, conjoint ou enfant',assure:'1 si couvert par une assurance santé'}],
+episodes:['Les épisodes de maladie des 12 derniers mois',{episode_id:'Identifiant',individu_id:'Individu malade (réf. individus)',mois:'Mois de l\'épisode',maladie:'Type de maladie',a_consulte:'1 si un recours aux soins a eu lieu',lieu:'Lieu de soins, vide si pas de recours',raison_non_recours:'Raison du non-recours, vide si recours',depense:'Dépense directe de santé en FCFA'}]},
+defis:[
+{n:1,t:'Les femmes chefs de ménage en milieu rural',e:'Combien de ménages ruraux sont dirigés par une femme ?',h:'Deux conditions reliées par AND.',s:"SELECT COUNT(*)\nFROM menages\nWHERE milieu = 'rural' AND chef_sexe = 'F';",x:'AND exige que les deux conditions soient vraies.'},
+{n:1,t:'Le paludisme sans soins',e:'Combien d\'épisodes de paludisme n\'ont donné lieu à aucun recours aux soins ?',h:'maladie = \'paludisme\' AND a_consulte = 0.',s:"SELECT COUNT(*)\nFROM episodes\nWHERE maladie = 'paludisme' AND a_consulte = 0;",x:'Un filtre sur deux colonnes.'},
+{n:1,t:'Les lieux de soins',e:'Affiche la liste des lieux de soins cités, sans doublon et sans valeur vide, par ordre alphabétique.',h:'DISTINCT et IS NOT NULL.',s:"SELECT DISTINCT lieu\nFROM episodes\nWHERE lieu IS NOT NULL\nORDER BY lieu;",o:1,x:'Sans le filtre IS NOT NULL, une ligne vide apparaîtrait pour les épisodes sans recours.'},
+{n:2,t:'Le recours par maladie',e:'Pour chaque maladie, affiche le pourcentage d\'épisodes avec recours aux soins, arrondi à une décimale, du plus élevé au plus faible.',h:'a_consulte vaut 0 ou 1 : sa moyenne est une proportion.',s:"SELECT maladie, ROUND(100.0 * AVG(a_consulte), 1) AS pct_recours\nFROM episodes\nGROUP BY maladie\nORDER BY pct_recours DESC;",o:1,x:'La moyenne d\'une indicatrice donne directement un taux.'},
+{n:2,t:'Pourquoi ne pas se soigner ?',e:'Affiche chaque raison de non-recours et son nombre d\'épisodes, de la plus fréquente à la moins fréquente.',h:'Exclus les valeurs vides avant de regrouper.',s:"SELECT raison_non_recours, COUNT(*) AS episodes\nFROM episodes\nWHERE raison_non_recours IS NOT NULL\nGROUP BY raison_non_recours\nORDER BY episodes DESC;",o:1,x:'Le manque d\'argent est-il la première raison ? C\'est la question du renoncement aux soins pour raison financière.'},
+{n:2,t:'Combien coûte chaque lieu ?',e:'Pour chaque lieu de soins, affiche la dépense moyenne par épisode, arrondie au franc, de la plus élevée à la plus faible.',h:'GROUP BY lieu, en excluant les épisodes sans lieu.',s:"SELECT lieu, ROUND(AVG(depense)) AS depense_moyenne\nFROM episodes\nWHERE lieu IS NOT NULL\nGROUP BY lieu\nORDER BY depense_moyenne DESC;",o:1,x:'Le filtre retire les épisodes sans recours, qui fausseraient la moyenne.'},
+{n:3,t:'Le recours selon le niveau de vie',e:'Pour chaque quintile, affiche le pourcentage d\'épisodes avec recours aux soins, arrondi à une décimale, par quintile croissant.',h:'Le quintile est dans menages : episodes, individus puis menages.',s:"SELECT m.quintile, ROUND(100.0 * AVG(e.a_consulte), 1) AS pct_recours\nFROM episodes e\nJOIN individus i ON i.individu_id = e.individu_id\nJOIN menages m ON m.menage_id = i.menage_id\nGROUP BY m.quintile\nORDER BY m.quintile;",o:1,x:'On remonte de l\'épisode à l\'individu, puis au ménage. Le recours monte avec le niveau de vie.'},
+{n:3,t:'L\'assurance par région',e:'Pour chaque région, affiche son nom et le pourcentage d\'individus assurés, arrondi à une décimale, du plus élevé au plus faible.',h:'individus, menages, regions.',s:"SELECT r.nom, ROUND(100.0 * AVG(i.assure), 1) AS pct_assures\nFROM individus i\nJOIN menages m ON m.menage_id = i.menage_id\nJOIN regions r ON r.region_id = m.region_id\nGROUP BY r.nom\nORDER BY pct_assures DESC;",o:1,x:'Deux jointures pour passer de l\'individu à sa région.'},
+{n:3,t:'Les ménages qui dépensent le plus',e:'Affiche les 10 ménages dont la dépense de santé totale est la plus élevée (menage_id, total), puis par menage_id en cas d\'égalité.',h:'Somme des dépenses des épisodes, regroupée par ménage, puis LIMIT 10.',s:"SELECT i.menage_id, SUM(e.depense) AS total\nFROM episodes e\nJOIN individus i ON i.individu_id = e.individu_id\nGROUP BY i.menage_id\nORDER BY total DESC, i.menage_id\nLIMIT 10;",o:1,x:'LIMIT coupe le résultat après le tri.'},
+{n:4,t:'Les dépenses catastrophiques',e:'Quel pourcentage des ménages a consacré plus de 10 % de sa dépense annuelle à la santé ? Compte tous les ménages, y compris ceux sans dépense. Arrondis à une décimale.',h:'Calcule la dépense de santé de chaque ménage dans une sous-requête, puis rattache-la à tous les ménages avec un LEFT JOIN.',s:"WITH sante AS (\n  SELECT i.menage_id, SUM(e.depense) AS dep_sante\n  FROM episodes e\n  JOIN individus i ON i.individu_id = e.individu_id\n  GROUP BY i.menage_id\n)\nSELECT ROUND(100.0 * AVG(CASE WHEN COALESCE(s.dep_sante, 0) > 0.10 * m.depense_annuelle THEN 1 ELSE 0 END), 1) AS pct_catastrophique\nFROM menages m\nLEFT JOIN sante s ON s.menage_id = m.menage_id;",x:'C\'est l\'indicateur de l\'ODD 3.8.2 au seuil de 10 %. COALESCE remplace par 0 la dépense des ménages sans épisode.'},
+{n:4,t:'Le poids de la santé par quintile',e:'Pour chaque quintile, affiche la part de la dépense de santé dans la dépense totale des ménages, en pourcentage arrondi à deux décimales, par quintile croissant.',h:'Fais la somme de la santé et la somme des budgets au niveau du ménage d\'abord, sinon le budget est compté une fois par épisode.',s:"WITH sante AS (\n  SELECT i.menage_id, SUM(e.depense) AS dep_sante\n  FROM episodes e\n  JOIN individus i ON i.individu_id = e.individu_id\n  GROUP BY i.menage_id\n)\nSELECT m.quintile,\n  ROUND(100.0 * SUM(COALESCE(s.dep_sante, 0)) / SUM(m.depense_annuelle), 2) AS part_sante\nFROM menages m\nLEFT JOIN sante s ON s.menage_id = m.menage_id\nGROUP BY m.quintile\nORDER BY m.quintile;",o:1,x:'Le piège du double comptage : joindre directement les épisodes aux ménages répéterait le budget du ménage à chaque épisode.'},
+{n:4,t:'Le classement du non-recours',e:'Pour chaque région, affiche son nom, le pourcentage d\'épisodes sans recours (arrondi à une décimale) et son rang, 1 pour le taux le plus élevé. Trie par rang.',h:'RANK() OVER (ORDER BY taux DESC).',s:"WITH t AS (\n  SELECT r.nom, ROUND(100.0 * AVG(1 - e.a_consulte), 1) AS pct_non_recours\n  FROM episodes e\n  JOIN individus i ON i.individu_id = e.individu_id\n  JOIN menages m ON m.menage_id = i.menage_id\n  JOIN regions r ON r.region_id = m.region_id\n  GROUP BY r.nom\n)\nSELECT nom, pct_non_recours,\n  RANK() OVER (ORDER BY pct_non_recours DESC) AS rang\nFROM t\nORDER BY rang, nom;",o:1,x:'RANK donne le même rang aux ex aequo, puis saute des places. ROW_NUMBER, lui, ne laisse jamais d\'égalité.'}]},
 
-// Défis Python : chaque solution range sa réponse dans la variable resultat
-const PY={
-ville:[
-{n:1,t:'Les premières lignes',e:'Range dans resultat les 5 premières lignes de la table patients.',h:'La méthode .head(5) renvoie les premières lignes.',s:"resultat = patients.head(5)",o:1,x:'head() est le premier réflexe pour découvrir une table, comme browse dans Stata.'},
-{n:1,t:'Les professions sans doublon',e:'Range dans resultat la liste des professions, sans doublon, par ordre alphabétique.',h:'drop_duplicates() puis sort_values().',s:"resultat = professionnels['profession'].drop_duplicates().sort_values()",o:1,x:'On sélectionne une colonne avec des crochets, on retire les doublons, puis on trie.'},
-{n:1,t:'Les communes les plus défavorisées',e:'Range dans resultat le nom et la densité médicale des communes du quintile 5, de la plus faible densité à la plus forte.',h:'Filtre avec .loc[condition, [colonnes]].',s:"resultat = (communes\n    .loc[communes['defavorisation'] == 5, ['nom', 'densite_medicale']]\n    .sort_values('densite_medicale'))",o:1,x:'.loc prend d\'abord un filtre sur les lignes, puis la liste des colonnes à garder.'},
-{n:2,t:'Les valeurs manquantes',e:'Range dans resultat le nombre de valeurs manquantes de chaque colonne de patients.',h:'.isna() repère les vides, .sum() les compte colonne par colonne.',s:"resultat = patients.isna().sum()",o:1,x:'True compte pour 1 dans une somme. C\'est le premier contrôle de qualité d\'une base.'},
-{n:2,t:'Les effectifs par profession',e:'Range dans resultat le nombre de professionnels de chaque profession, du plus grand au plus petit.',h:'value_counts() compte et trie en une fois.',s:"resultat = professionnels['profession'].value_counts()",o:1,x:'value_counts() équivaut à un GROUP BY avec COUNT, trié par ordre décroissant.'},
-{n:2,t:'Les bilans par année',e:'Range dans resultat le nombre de bilans de prévention (code_acte BPV) par année, par année croissante.',h:'Les dates sont du texte : .str[:4] extrait l\'année.',s:"bilans = actes[actes['code_acte'] == 'BPV']\nresultat = bilans.groupby(bilans['date_acte'].str[:4]).size()",o:1,x:'groupby() forme les groupes, size() compte les lignes de chaque groupe.'},
-{n:3,t:'Qui fait les bilans ?',e:'Range dans resultat le nombre de bilans par profession, du plus grand au plus petit.',h:'Fusionne les bilans avec professionnels sur pro_id avec .merge().',s:"bilans = actes[actes['code_acte'] == 'BPV']\nfusion = bilans.merge(professionnels, on='pro_id')\nresultat = fusion['profession'].value_counts()",o:1,x:'merge() est l\'équivalent pandas du JOIN, ou du merge de Stata.'},
-{n:3,t:'Le gradient social du recours',e:'Range dans resultat, pour chaque quintile de défavorisation, le pourcentage de patients ayant eu au moins un bilan, arrondi à une décimale, par quintile croissant.',h:'Crée une colonne 0/1 avec .isin() sur les patients qui ont un bilan, puis fais la moyenne par quintile.',s:"avec_bilan = actes.loc[actes['code_acte'] == 'BPV', 'patient_id']\npat = patients.merge(communes, on='commune_id')\npat['bilan'] = pat['patient_id'].isin(avec_bilan)\nresultat = (pat.groupby('defavorisation')['bilan'].mean() * 100).round(1)",o:1,x:'La moyenne d\'une colonne booléenne donne une proportion. Le recours baisse quand la défavorisation monte.'},
-{n:4,t:'Le tableau croisé de la prévention',e:'Range dans resultat un tableau croisé du nombre d\'actes par année (en lignes) et par type (en colonnes), pour les types prévention, vaccination et dépistage.',h:'Fusionne avec nomenclature_actes, filtre les types, puis pd.crosstab().',s:"a = actes.merge(nomenclature_actes, on='code_acte')\na = a[a['type'].isin(['prévention', 'vaccination', 'dépistage'])]\nresultat = pd.crosstab(a['date_acte'].str[:4], a['type'])",o:1,x:'crosstab() fait en une ligne ce qui demande plusieurs CASE en SQL.'},
-{n:4,t:'Les classes d\'âge',e:'Range dans resultat le nombre de patients par classe d\'âge au 1er janvier 2025 : moins de 18 ans, 18-44, 45-64, 65 et plus. Garde l\'ordre des classes.',h:'Calcule l\'âge avec pd.to_datetime, puis découpe avec pd.cut(..., right=False).',s:"naissance = pd.to_datetime(patients['date_naissance'])\nage = (pd.Timestamp('2025-01-01') - naissance).dt.days // 365.25\nclasses = pd.cut(age, bins=[0, 18, 45, 65, 130], right=False,\n                 labels=['moins de 18', '18-44', '45-64', '65 et plus'])\nresultat = classes.value_counts(sort=False)",o:1,x:'pd.cut transforme une variable continue en classes, comme recode ou egen cut dans Stata.'}],
-hopital:[
-{n:1,t:'Les établissements privés',e:'Range dans resultat le nom et le nombre de lits des établissements privés, du plus grand au plus petit.',h:'Filtre puis sort_values(ascending=False).',s:"resultat = (etablissements\n    .loc[etablissements['statut'] == 'privé', ['nom', 'lits']]\n    .sort_values('lits', ascending=False))",o:1,x:'ascending=False donne un tri décroissant.'},
-{n:1,t:'Les longs séjours',e:'Range dans resultat le nombre de séjours de plus de 15 jours.',h:'Convertis les dates avec pd.to_datetime, soustrais-les, puis .dt.days.',s:"duree = (pd.to_datetime(sejours['date_sortie']) - pd.to_datetime(sejours['date_entree'])).dt.days\nresultat = (duree > 15).sum()",o:1,x:'Soustraire deux dates donne une durée. .dt.days la convertit en nombre de jours.'},
-{n:1,t:'Les décès hospitaliers',e:'Range dans resultat le nombre de séjours terminés par un décès.',h:'Compare la colonne mode_sortie, puis somme les True.',s:"resultat = (sejours['mode_sortie'] == 'décès').sum()",o:1,x:'Une comparaison renvoie une série de True et False. Leur somme compte les True.'},
-{n:2,t:'La durée moyenne par diagnostic',e:'Range dans resultat la durée moyenne de séjour par code CIM, arrondie à une décimale, de la plus longue à la plus courte.',h:'Crée une colonne duree, puis groupby et mean.',s:"s = sejours.copy()\ns['duree'] = (pd.to_datetime(s['date_sortie']) - pd.to_datetime(s['date_entree'])).dt.days\nresultat = s.groupby('code_cim')['duree'].mean().round(1).sort_values(ascending=False)",o:0,x:'On ajoute une colonne calculée, puis on la résume par groupe.'},
-{n:2,t:'Le coût par établissement',e:'Range dans resultat le coût total des séjours par etab_id, du plus élevé au plus faible.',h:'groupby puis sum puis sort_values.',s:"resultat = sejours.groupby('etab_id')['cout'].sum().sort_values(ascending=False)",o:1,x:'Un total par groupe, trié.'},
-{n:2,t:'Entrée et sortie',e:'Range dans resultat un tableau croisé du nombre de séjours par mode d\'entrée (en lignes) et mode de sortie (en colonnes).',h:'pd.crosstab(ligne, colonne).',s:"resultat = pd.crosstab(sejours['mode_entree'], sejours['mode_sortie'])",o:1,x:'Un tableau de contingence, comme tabulate a b dans Stata.'},
-{n:3,t:'Le coût moyen par chapitre',e:'Range dans resultat le coût moyen d\'un séjour par chapitre de la CIM, arrondi à l\'euro, du plus cher au moins cher.',h:'Fusionne sejours et diagnostics sur code_cim.',s:"m = sejours.merge(diagnostics, on='code_cim')\nresultat = m.groupby('chapitre')['cout'].mean().round(0).sort_values(ascending=False)",o:1,x:'La fusion apporte le chapitre, le regroupement se fait dessus.'},
-{n:3,t:'Les séjours sans acte',e:'Range dans resultat le nombre de séjours qui n\'ont aucun acte hospitalier.',h:'~ inverse une condition : ~sejours[...].isin(...).',s:"resultat = (~sejours['sejour_id'].isin(actes_hospitaliers['sejour_id'])).sum()",o:1,x:'isin() teste l\'appartenance, ~ prend le contraire : c\'est un anti-join.'},
-{n:4,t:'Les réhospitalisations à 30 jours',e:'Range dans resultat le nombre de séjours suivis d\'un nouveau séjour du même patient qui commence au plus 30 jours après la sortie.',h:'Trie par patient et date, puis groupby(\'patient_id\')[\'entree\'].shift(-1) donne l\'entrée suivante.',s:"s = sejours.copy()\ns['entree'] = pd.to_datetime(s['date_entree'])\ns['sortie'] = pd.to_datetime(s['date_sortie'])\ns = s.sort_values(['patient_id', 'entree'])\ns['suivante'] = s.groupby('patient_id')['entree'].shift(-1)\ndelai = (s['suivante'] - s['sortie']).dt.days\nresultat = delai.between(0, 30).sum()",o:1,x:'shift(-1) lit la ligne suivante à l\'intérieur de chaque patient, comme LEAD en SQL.'},
-{n:4,t:'Les urgences mois par mois',e:'Range dans resultat, pour 2025, un tableau avec le mois (01 à 12) en index, le nombre d\'entrées par les urgences et le cumul depuis janvier, dans deux colonnes nommées urgences et cumul.',h:'Compte par mois avec groupby, puis .cumsum().',s:"u = sejours[(sejours['mode_entree'] == 'urgences') & (sejours['date_entree'].str[:4] == '2025')]\nparmois = u.groupby(u['date_entree'].str[5:7]).size()\nresultat = pd.DataFrame({'urgences': parmois, 'cumul': parmois.cumsum()})",o:1,x:'cumsum() additionne au fil des lignes. Pense à mettre chaque condition entre parenthèses avec &.'}],
-togo:[
-{n:1,t:'Les femmes chefs de ménage en milieu rural',e:'Range dans resultat le nombre de ménages ruraux dirigés par une femme.',h:'Deux conditions avec &, chacune entre parenthèses.',s:"resultat = ((menages['milieu'] == 'rural') & (menages['chef_sexe'] == 'F')).sum()",o:1,x:'En pandas, & remplace AND et chaque condition doit être entre parenthèses.'},
-{n:1,t:'Les lieux de soins',e:'Range dans resultat la liste des lieux de soins cités, sans doublon et sans valeur vide, par ordre alphabétique.',h:'.dropna() retire les vides.',s:"resultat = episodes['lieu'].dropna().drop_duplicates().sort_values()",o:1,x:'dropna() retire les valeurs manquantes avant de dédoublonner.'},
-{n:1,t:'Les épisodes les plus coûteux',e:'Range dans resultat l\'episode_id, la maladie et la dépense des épisodes de plus de 300 000 FCFA, du plus cher au moins cher, puis par episode_id.',h:'sort_values accepte une liste de colonnes et une liste de sens.',s:"resultat = (episodes\n    .loc[episodes['depense'] > 300000, ['episode_id', 'maladie', 'depense']]\n    .sort_values(['depense', 'episode_id'], ascending=[False, True]))",o:1,x:'Un tri sur deux colonnes, avec un sens pour chacune.'},
-{n:2,t:'Le recours par maladie',e:'Range dans resultat le pourcentage d\'épisodes avec recours aux soins par maladie, arrondi à une décimale, du plus élevé au plus faible.',h:'La moyenne de a_consulte est une proportion.',s:"resultat = (episodes.groupby('maladie')['a_consulte'].mean() * 100).round(1).sort_values(ascending=False)",o:1,x:'La moyenne d\'une indicatrice 0/1 donne un taux.'},
-{n:2,t:'Pourquoi ne pas se soigner ?',e:'Range dans resultat le nombre d\'épisodes par raison de non-recours, de la plus fréquente à la moins fréquente.',h:'value_counts() ignore les vides par défaut.',s:"resultat = episodes['raison_non_recours'].value_counts()",o:1,x:'value_counts() laisse de côté les valeurs manquantes, sauf avec dropna=False.'},
-{n:2,t:'L\'assurance par âge',e:'Range dans resultat le pourcentage d\'assurés par tranche d\'âge (0-4, 5-14, 15-59, 60 et plus), arrondi à une décimale, dans l\'ordre des âges.',h:'pd.cut avec right=False et des labels, puis groupby(..., observed=True).',s:"tranche = pd.cut(individus['age'], bins=[0, 5, 15, 60, 200], right=False,\n                 labels=['0-4', '5-14', '15-59', '60 et plus'])\nresultat = (individus.groupby(tranche, observed=True)['assure'].mean() * 100).round(1)",o:1,x:'On peut regrouper sur une série calculée, pas seulement sur une colonne existante.'},
-{n:3,t:'Le recours selon le niveau de vie',e:'Range dans resultat le pourcentage d\'épisodes avec recours par quintile, arrondi à une décimale, par quintile croissant.',h:'Deux fusions : episodes avec individus, puis avec menages.',s:"m = episodes.merge(individus, on='individu_id').merge(menages, on='menage_id')\nresultat = (m.groupby('quintile')['a_consulte'].mean() * 100).round(1)",o:1,x:'On enchaîne les merge pour remonter de l\'épisode au ménage.'},
-{n:3,t:'L\'assurance par région',e:'Range dans resultat le pourcentage d\'individus assurés par nom de région, arrondi à une décimale, du plus élevé au plus faible.',h:'individus, menages, regions. Attention, la colonne nom est dans regions.',s:"m = individus.merge(menages, on='menage_id').merge(regions, on='region_id')\nresultat = (m.groupby('nom')['assure'].mean() * 100).round(1).sort_values(ascending=False)",o:1,x:'Deux fusions en chaîne.'},
-{n:4,t:'Les dépenses catastrophiques',e:'Range dans resultat le pourcentage de ménages dont la dépense de santé dépasse 10 % de la dépense annuelle, en comptant tous les ménages, arrondi à une décimale.',h:'Somme les dépenses par ménage, fusionne à gauche avec menages, puis remplace les vides par 0 avec fillna(0).',s:"dep = episodes.merge(individus, on='individu_id').groupby('menage_id')['depense'].sum()\nm = menages.merge(dep.rename('dep_sante'), on='menage_id', how='left')\nm['dep_sante'] = m['dep_sante'].fillna(0)\nresultat = round((m['dep_sante'] > 0.10 * m['depense_annuelle']).mean() * 100, 1)",o:1,x:'how=\'left\' garde tous les ménages, comme un LEFT JOIN. C\'est l\'indicateur ODD 3.8.2 au seuil de 10 %.'},
-{n:4,t:'Le poids de la santé par quintile',e:'Range dans resultat la part de la dépense de santé dans la dépense totale des ménages, par quintile, en % arrondi à deux décimales.',h:'Agrège d\'abord au niveau du ménage, puis fais le rapport des sommes par quintile.',s:"dep = episodes.merge(individus, on='individu_id').groupby('menage_id')['depense'].sum()\nm = menages.merge(dep.rename('dep_sante'), on='menage_id', how='left').fillna({'dep_sante': 0})\ng = m.groupby('quintile')[['dep_sante', 'depense_annuelle']].sum()\nresultat = (g['dep_sante'] / g['depense_annuelle'] * 100).round(2)",o:1,x:'Le rapport des sommes, pas la moyenne des rapports : chaque ménage pèse selon son budget.'}],
-palu:[
-{n:1,t:'Les districts de savane',e:'Range dans resultat le nom et la population des districts de la zone savane, du plus peuplé au moins peuplé.',h:'.loc puis sort_values.',s:"resultat = (districts\n    .loc[districts['zone'] == 'savane', ['nom', 'population']]\n    .sort_values('population', ascending=False))",o:1,x:'Filtrer, choisir les colonnes, trier.'},
-{n:1,t:'Les semaines endeuillées',e:'Range dans resultat le nombre de couples district-semaine avec au moins un décès.',h:'Compare puis somme.',s:"resultat = (notifications['deces'] > 0).sum()",o:1,x:'Chaque ligne est un district une semaine donnée.'},
-{n:1,t:'Les campagnes de 2025',e:'Range dans resultat les campagnes de 2025 (toutes les colonnes), triées par date de début.',h:'.str.startswith(\'2025\').',s:"resultat = campagnes[campagnes['date_debut'].str.startswith('2025')].sort_values('date_debut')",o:1,x:'Les méthodes .str s\'appliquent aux colonnes de texte.'},
-{n:2,t:'Les cas par année',e:'Range dans resultat le total des cas confirmés par année.',h:'groupby(\'annee\') puis sum.',s:"resultat = notifications.groupby('annee')['cas_confirmes'].sum()",o:1,x:'Un total par groupe.'},
-{n:2,t:'Le taux de positivité',e:'Range dans resultat le taux de positivité 2025 de chaque district_id (cas sur tests, en %), arrondi à une décimale, du plus élevé au plus faible.',h:'Somme cas et tests par district, puis divise les sommes.',s:"n = notifications[notifications['annee'] == 2025]\ng = n.groupby('district_id')[['cas_confirmes', 'tests_realises']].sum()\nresultat = (g['cas_confirmes'] / g['tests_realises'] * 100).round(1).sort_values(ascending=False)",o:0,x:'Le rapport des sommes pondère chaque semaine par son nombre de tests.'},
-{n:2,t:'La semaine la plus lourde',e:'Range dans resultat le numéro de la semaine de 2025 qui a compté le plus de cas, tous districts réunis.',h:'.idxmax() renvoie l\'index du maximum.',s:"n = notifications[notifications['annee'] == 2025]\nresultat = n.groupby('semaine')['cas_confirmes'].sum().idxmax()",o:1,x:'idxmax() donne l\'étiquette de la valeur la plus haute, pas la valeur elle-même.'},
-{n:3,t:'L\'incidence par district',e:'Range dans resultat l\'incidence 2025 pour 1 000 habitants par nom de district, arrondie à une décimale, de la plus forte à la plus faible.',h:'Somme les cas par district_id, fusionne avec districts, puis divise par la population.',s:"cas = notifications[notifications['annee'] == 2025].groupby('district_id')['cas_confirmes'].sum()\nm = districts.merge(cas.rename('cas'), on='district_id')\nresultat = (m.set_index('nom')['cas'] / m.set_index('nom')['population'] * 1000).round(1).sort_values(ascending=False)",o:0,x:'Rapporter les cas à la population permet de comparer des districts de tailles différentes.'},
-{n:3,t:'Les districts sans campagne',e:'Range dans resultat le nom des districts sans aucune campagne, par ordre alphabétique.',h:'~districts[\'district_id\'].isin(...).',s:"resultat = districts.loc[~districts['district_id'].isin(campagnes['district_id']), 'nom'].sort_values()",o:1,x:'Un anti-join en une ligne.'},
-{n:4,t:'La moyenne mobile',e:'Range dans resultat, pour Sirka en 2025, la moyenne mobile des cas sur 4 semaines (la semaine et les 3 précédentes), arrondie à une décimale, avec la semaine en index.',h:'.rolling(4, min_periods=1).mean().',s:"sirka = districts.loc[districts['nom'] == 'Sirka', 'district_id'].iloc[0]\nn = notifications[(notifications['district_id'] == sirka) & (notifications['annee'] == 2025)]\nresultat = n.set_index('semaine')['cas_confirmes'].sort_index().rolling(4, min_periods=1).mean().round(1)",o:1,x:'rolling() ouvre une fenêtre glissante. min_periods=1 accepte les premières semaines incomplètes.'},
-{n:4,t:'L\'évolution d\'une année sur l\'autre',e:'Range dans resultat un tableau avec les districts en lignes, les années en colonnes, et la variation en % du total des cas par rapport à l\'année précédente, arrondie à une décimale. Garde seulement 2024 et 2025.',h:'pivot_table, puis .pct_change(axis=1).',s:"t = notifications.pivot_table(index='district_id', columns='annee', values='cas_confirmes', aggfunc='sum')\nresultat = (t.pct_change(axis=1) * 100).round(1)[[2024, 2025]]",o:1,x:'pct_change calcule la variation relative d\'une colonne à la suivante.'}],
-mutuelle:[
-{n:1,t:'Les formules proposées',e:'Range dans resultat le nom et la cotisation mensuelle des formules, de la moins chère à la plus chère.',h:'Sélectionne deux colonnes avec une double paire de crochets.',s:"resultat = formules[['nom', 'cotisation_mensuelle']].sort_values('cotisation_mensuelle')",o:1,x:'df[[a, b]] garde deux colonnes, df[a] n\'en garde qu\'une sous forme de série.'},
-{n:1,t:'Les départs',e:'Range dans resultat le nombre d\'adhérents qui ont résilié.',h:'.notna() repère les valeurs renseignées.',s:"resultat = adherents['date_resiliation'].notna().sum()",o:1,x:'notna() est le contraire de isna().'},
-{n:1,t:'Les impayés de 2025',e:'Range dans resultat le nombre de cotisations impayées en 2025.',h:'Deux conditions : statut et mois commençant par 2025.',s:"resultat = ((cotisations['statut'] == 'impayée') & (cotisations['mois'].str.startswith('2025'))).sum()",o:1,x:'Deux conditions combinées avec &.'},
-{n:2,t:'Les encaissements par année',e:'Range dans resultat le montant encaissé par année (cotisations payées ou en retard, pas les impayées).',h:'Filtre, puis groupby sur les 4 premiers caractères de mois.',s:"c = cotisations[cotisations['statut'] != 'impayée']\nresultat = c.groupby(c['mois'].str[:4])['montant'].sum()",o:1,x:'Une cotisation en retard finit par être payée.'},
-{n:2,t:'Les remboursements par type',e:'Range dans resultat, pour chaque type de soin, le nombre de remboursements et le total remboursé arrondi à l\'euro, dans deux colonnes, du total le plus élevé au plus faible.',h:'.agg(nombre=(\'col\', \'count\'), total=(\'col\', \'sum\')).',s:"resultat = (remboursements.groupby('type_soin')\n    .agg(nombre=('montant_rembourse', 'count'), total=('montant_rembourse', 'sum'))\n    .round({'total': 0})\n    .sort_values('total', ascending=False))",o:1,x:'agg() avec des noms crée plusieurs colonnes résumées d\'un coup.'},
-{n:2,t:'Le taux de prise en charge',e:'Range dans resultat la part des frais réels remboursée par type de soin, en % arrondi à une décimale, de la plus forte à la plus faible.',h:'Somme les deux colonnes par type, puis divise.',s:"g = remboursements.groupby('type_soin')[['montant_rembourse', 'frais_reels']].sum()\nresultat = (g['montant_rembourse'] / g['frais_reels'] * 100).round(1).sort_values(ascending=False)",o:0,x:'Le complément est le reste à charge de l\'adhérent.'},
-{n:3,t:'L\'encaissé par formule',e:'Range dans resultat le total encaissé (hors impayés) par nom de formule, du plus élevé au plus faible.',h:'cotisations, adherents, formules.',s:"c = cotisations[cotisations['statut'] != 'impayée']\nm = c.merge(adherents, on='adherent_id').merge(formules, on='formule_id')\nresultat = m.groupby('nom')['montant'].sum().sort_values(ascending=False)",o:1,x:'Attention aux colonnes de même nom dans deux tables : pandas leur ajoute _x et _y.'},
-{n:3,t:'Les adhérents jamais remboursés',e:'Range dans resultat le nombre d\'adhérents qui n\'ont reçu aucun remboursement.',h:'~adherents[...].isin(remboursements[...]).',s:"resultat = (~adherents['adherent_id'].isin(remboursements['adherent_id'])).sum()",o:1,x:'Ils cotisent sans coûter : c\'est la mutualisation.'},
-{n:4,t:'Le ratio sinistres sur primes',e:'Range dans resultat le ratio sinistres sur primes 2025 par nom de formule (total remboursé sur total encaissé, en %), arrondi à une décimale.',h:'Calcule les primes et les sinistres par formule séparément, puis divise les deux séries.',s:"c = cotisations[(cotisations['statut'] != 'impayée') & cotisations['mois'].str.startswith('2025')]\nprimes = c.merge(adherents, on='adherent_id').groupby('formule_id')['montant'].sum()\nr = remboursements[remboursements['date_soin'].str.startswith('2025')]\nsinistres = r.merge(adherents, on='adherent_id').groupby('formule_id')['montant_rembourse'].sum()\nratio = (sinistres / primes * 100).round(1)\nresultat = ratio.rename(index=formules.set_index('formule_id')['nom'])",o:0,x:'Diviser deux séries aligne automatiquement leurs index. Au-dessus de 100 %, la formule perd de l\'argent.'},
-{n:4,t:'Le cumul des encaissements',e:'Range dans resultat, pour 2025, un tableau avec le mois en index et deux colonnes : encaisse (hors impayés) et cumul.',h:'groupby(\'mois\') puis cumsum().',s:"c = cotisations[(cotisations['statut'] != 'impayée') & cotisations['mois'].str.startswith('2025')]\nm = c.groupby('mois')['montant'].sum()\nresultat = pd.DataFrame({'encaisse': m, 'cumul': m.cumsum()})",o:1,x:'Le cumul se lit comme un compteur qui avance au fil des mois.'}],
-banque:[
-{n:1,t:'Les gros prêts immobiliers',e:'Range dans resultat le pret_id et le montant des prêts immobiliers de plus de 250 000 euros, du plus gros au plus petit, puis par pret_id.',h:'Deux conditions, puis sort_values sur deux colonnes.',s:"resultat = (prets\n    .loc[(prets['objet'] == 'immobilier') & (prets['montant'] > 250000), ['pret_id', 'montant']]\n    .sort_values(['montant', 'pret_id'], ascending=[False, True]))",o:1,x:'Un filtre à deux conditions et un tri à deux clés.'},
-{n:1,t:'Les clients étudiants',e:'Range dans resultat le nombre de clients étudiants.',h:'Compare categorie_pro à \'étudiant\'.',s:"resultat = (clients['categorie_pro'] == 'étudiant').sum()",o:1,x:'Compter les True.'},
-{n:1,t:'Les prêts en défaut',e:'Range dans resultat le nombre de prêts dont le statut est défaut.',h:'statut == \'défaut\'.',s:"resultat = (prets['statut'] == 'défaut').sum()",o:1,x:'Le défaut de paiement est l\'événement que tout le métier du crédit cherche à prévoir.'},
-{n:2,t:'Le montant moyen par objet',e:'Range dans resultat le montant moyen emprunté par objet, arrondi à l\'euro, du plus élevé au plus faible.',h:'groupby(\'objet\')[\'montant\'].mean().',s:"resultat = prets.groupby('objet')['montant'].mean().round(0).sort_values(ascending=False)",o:1,x:'L\'immobilier écrase les autres objets en montant.'},
-{n:2,t:'Le taux selon l\'année',e:'Range dans resultat le taux annuel moyen par année d\'octroi, arrondi à deux décimales.',h:'Groupe sur date_octroi.str[:4].',s:"resultat = prets.groupby(prets['date_octroi'].str[:4])['taux_annuel'].mean().round(2)",o:1,x:'Dans cette base fictive, les taux montent d\'année en année, comme après 2022 dans la réalité.'},
-{n:2,t:'La répartition des statuts',e:'Range dans resultat la part de chaque statut de prêt, en % arrondi à une décimale, de la plus grande à la plus petite.',h:'value_counts(normalize=True).',s:"resultat = (prets['statut'].value_counts(normalize=True) * 100).round(1)",o:1,x:'normalize=True donne des proportions au lieu de comptes.'},
-{n:3,t:'Le défaut selon la profession',e:'Range dans resultat le taux de défaut par catégorie professionnelle (en %), arrondi à une décimale, du plus élevé au plus faible.',h:'Fusionne prets et clients, crée une indicatrice de défaut, puis fais la moyenne par catégorie.',s:"m = prets.merge(clients, on='client_id')\nresultat = ((m['statut'] == 'défaut').groupby(m['categorie_pro']).mean() * 100).round(1).sort_values(ascending=False)",o:0,x:'Une série booléenne peut être regroupée par une autre colonne.'},
-{n:3,t:'Les clients trop endettés',e:'Range dans resultat le nombre de prêts dont la mensualité dépasse 35 % du revenu mensuel du client.',h:'Fusionne, calcule le rapport mensualite / revenu_mensuel, compare à 0.35.',s:"m = prets.merge(clients, on='client_id')\nresultat = (m['mensualite'] / m['revenu_mensuel'] > 0.35).sum()",o:1,x:'35 % est le plafond de taux d\'effort recommandé aux banques en France. Ici on regarde chaque prêt seul, sans additionner les crédits d\'un même client.'},
-{n:4,t:'Le défaut par quintile de revenu',e:'Range dans resultat le taux de défaut (en %, arrondi à une décimale) par quintile de revenu des emprunteurs, du quintile 1 (plus bas revenus) au quintile 5.',h:'pd.qcut(revenu, 5, labels=[1, 2, 3, 4, 5]) découpe en cinq groupes de même taille.',s:"m = prets.merge(clients, on='client_id')\nm['quintile'] = pd.qcut(m['revenu_mensuel'], 5, labels=[1, 2, 3, 4, 5])\nresultat = ((m['statut'] == 'défaut').groupby(m['quintile'], observed=True).mean() * 100).round(1)",o:1,x:'qcut coupe par quantiles (groupes de même effectif), cut coupe par bornes fixes.'},
-{n:4,t:'Retrouver la mensualité',e:'Recalcule la mensualité de chaque prêt avec la formule d\'un prêt à mensualités constantes, M = C × i / (1 − (1 + i)^(−n)), avec i = taux_annuel / 1200 et n = duree_mois. Range dans resultat le plus grand écart absolu avec la colonne mensualite, arrondi à deux décimales.',h:'Calcule colonne par colonne avec des opérations vectorisées, puis .abs().max().',s:"i = prets['taux_annuel'] / 1200\nn = prets['duree_mois']\nm = prets['montant'] * i / (1 - (1 + i) ** (-n))\nresultat = round((m - prets['mensualite']).abs().max(), 2)",o:1,x:'Les calculs s\'appliquent à toute la colonne d\'un coup, sans boucle. Un écart nul confirme la formule.'},
-{n:4,t:'Les retards de plus de 30 jours',e:'Range dans resultat le nombre d\'échéances de 2025 en retard de plus de 30 jours, par mois (01 à 12).',h:'Filtre l\'année et jours_retard > 30, puis groupe sur le mois.',s:"e = echeances[(echeances['date_echeance'].str[:4] == '2025') & (echeances['jours_retard'] > 30)]\nresultat = e.groupby(e['date_echeance'].str[5:7]).size()",o:1,x:'Le retard de plus de 30 jours est un seuil d\'alerte classique du suivi du risque de crédit.'},
-{n:4,t:'Le défaut par génération de prêts',e:'Range dans resultat le taux de défaut (en %, arrondi à une décimale) par année d\'octroi.',h:'Regroupe l\'indicatrice de défaut par date_octroi.str[:4].',s:"resultat = ((prets['statut'] == 'défaut').groupby(prets['date_octroi'].str[:4]).mean() * 100).round(1)",o:1,x:'Les générations récentes ont eu moins de temps pour faire défaut : on ne compare pas des durées d\'exposition égales.'}]};
-const DESC_BANQUE={clients:['Les clients particuliers',{client_id:'Identifiant',sexe:'F ou H',age:'Âge',region:'Région',categorie_pro:'Catégorie professionnelle',revenu_mensuel:'Revenu mensuel net en euros',anciennete_banque:'Années de relation avec la banque'}],
-prets:['Les crédits accordés',{pret_id:'Identifiant',client_id:'Client (réf. clients)',date_octroi:'Date d\'octroi',objet:'immobilier, auto, consommation, travaux ou études',montant:'Capital emprunté en euros',duree_mois:'Durée en mois',taux_annuel:'Taux nominal annuel en %',mensualite:'Mensualité en euros',statut:'en cours, remboursé ou défaut'}],
-echeances:['Les échéances mensuelles',{echeance_id:'Identifiant',pret_id:'Prêt (réf. prets)',date_echeance:'Date de l\'échéance',montant_du:'Montant dû',montant_paye:'Montant payé',jours_retard:'Jours de retard de paiement'}]};
+{id:'palu',nom:'Surveillance du paludisme',build:'buildPalu',accroche:'Notifications hebdomadaires fictives de 12 districts, de 2023 à 2025, avec campagnes de moustiquaires et stocks de tests.',
+desc:{districts:['Les districts sanitaires',{district_id:'Identifiant',nom:'Nom du district',zone:'côtière, forestière ou savane',population:'Population couverte'}],
+notifications:['Les notifications : un district, une semaine = une ligne',{district_id:'District (réf. districts)',annee:'Année',semaine:'Semaine de 1 à 52',tests_realises:'Tests de diagnostic réalisés',cas_confirmes:'Cas confirmés',deces:'Décès notifiés'}],
+campagnes:['Les campagnes de distribution de moustiquaires',{campagne_id:'Identifiant',district_id:'District (réf. districts)',date_debut:'Début de la campagne',moustiquaires:'Moustiquaires distribuées'}],
+stocks_tdr:['Les stocks mensuels de tests rapides (TDR)',{district_id:'District (réf. districts)',annee:'Année',mois:'Mois',tdr_recus:'Tests reçus',ruptures_jours:'Jours de rupture de stock'}]},
+defis:[
+{n:1,t:'Les districts de savane',e:'Affiche le nom et la population des districts de la zone savane, du plus peuplé au moins peuplé.',h:'WHERE zone = \'savane\'.',s:"SELECT nom, population\nFROM districts\nWHERE zone = 'savane'\nORDER BY population DESC;",o:1,x:'Un filtre puis un tri.'},
+{n:1,t:'Les semaines endeuillées',e:'Combien de couples district-semaine comptent au moins un décès ?',h:'Chaque ligne de notifications est un district une semaine donnée.',s:"SELECT COUNT(*)\nFROM notifications\nWHERE deces > 0;",x:'On compte des lignes, donc des couples district-semaine.'},
+{n:2,t:'Les cas par année',e:'Affiche chaque année et le total des cas confirmés, par année croissante.',h:'SUM(cas_confirmes) par année.',s:"SELECT annee, SUM(cas_confirmes) AS cas\nFROM notifications\nGROUP BY annee\nORDER BY annee;",o:1,x:'Un total par groupe.'},
+{n:2,t:'Le taux de positivité',e:'Pour 2025, affiche chaque district_id et son taux de positivité (cas confirmés sur tests réalisés, en %), arrondi à une décimale, du plus élevé au plus faible.',h:'Fais le rapport des sommes, pas la moyenne des rapports hebdomadaires.',s:"SELECT district_id,\n  ROUND(100.0 * SUM(cas_confirmes) / SUM(tests_realises), 1) AS positivite\nFROM notifications\nWHERE annee = 2025\nGROUP BY district_id\nORDER BY positivite DESC;",o:1,x:'Le rapport des sommes pondère chaque semaine par son nombre de tests. La moyenne des taux hebdomadaires donnerait autant de poids à une semaine calme qu\'à une semaine chargée.'},
+{n:3,t:'L\'incidence par district',e:'Pour 2025, affiche le nom de chaque district et son incidence pour 1 000 habitants, arrondie à une décimale, de la plus forte à la plus faible, puis par nom.',h:'La population est dans districts.',s:"SELECT d.nom,\n  ROUND(1000.0 * SUM(n.cas_confirmes) / d.population, 1) AS incidence\nFROM notifications n\nJOIN districts d ON d.district_id = n.district_id\nWHERE n.annee = 2025\nGROUP BY d.district_id, d.nom, d.population\nORDER BY incidence DESC, d.nom;",o:1,x:'Rapporter les cas à la population permet de comparer des districts de tailles différentes.'},
+{n:3,t:'Les districts sans campagne',e:'Affiche le nom des districts qui n\'ont eu aucune campagne de moustiquaires, par ordre alphabétique.',h:'LEFT JOIN campagnes, puis garde les lignes sans campagne.',s:"SELECT d.nom\nFROM districts d\nLEFT JOIN campagnes c ON c.district_id = d.district_id\nWHERE c.campagne_id IS NULL\nORDER BY d.nom;",o:1,x:'Le LEFT JOIN garde tous les districts, IS NULL repère ceux sans correspondance.'},
+{n:3,t:'Les ruptures de tests par zone',e:'Affiche chaque zone et le total des jours de rupture de TDR sur toute la période, du plus grand au plus petit.',h:'stocks_tdr et districts.',s:"SELECT d.zone, SUM(s.ruptures_jours) AS jours_rupture\nFROM stocks_tdr s\nJOIN districts d ON d.district_id = s.district_id\nGROUP BY d.zone\nORDER BY jours_rupture DESC;",o:1,x:'Une rupture de tests fait baisser les cas notifiés sans que la maladie recule : un piège classique de la surveillance.'},
+{n:4,t:'La semaine du pic',e:'Pour 2025, affiche pour chaque district son nom, la semaine où les cas ont été les plus nombreux et ce nombre. En cas d\'égalité, garde la semaine la plus précoce. Trie par nom.',h:'ROW_NUMBER() OVER (PARTITION BY district ORDER BY cas DESC, semaine).',s:"WITH t AS (\n  SELECT d.nom, n.semaine, n.cas_confirmes,\n    ROW_NUMBER() OVER (PARTITION BY n.district_id ORDER BY n.cas_confirmes DESC, n.semaine) AS rang\n  FROM notifications n\n  JOIN districts d ON d.district_id = n.district_id\n  WHERE n.annee = 2025\n)\nSELECT nom, semaine, cas_confirmes\nFROM t\nWHERE rang = 1\nORDER BY nom;",o:1,x:'Les districts de savane ont leur pic plus tard dans l\'année, pendant la saison des pluies.'},
+{n:4,t:'La moyenne mobile',e:'Pour le district de Sirka en 2025, affiche chaque semaine, ses cas et la moyenne mobile des cas sur 4 semaines (la semaine et les 3 précédentes), arrondie à une décimale.',h:'AVG(...) OVER (ORDER BY semaine ROWS BETWEEN 3 PRECEDING AND CURRENT ROW).',s:"SELECT n.semaine, n.cas_confirmes,\n  ROUND(AVG(n.cas_confirmes) OVER (ORDER BY n.semaine ROWS BETWEEN 3 PRECEDING AND CURRENT ROW), 1) AS moyenne_4s\nFROM notifications n\nJOIN districts d ON d.district_id = n.district_id\nWHERE d.nom = 'Sirka' AND n.annee = 2025\nORDER BY n.semaine;",o:1,x:'La moyenne mobile lisse les variations d\'une semaine à l\'autre et fait ressortir la tendance.'},
+{n:4,t:'L\'évolution d\'une année sur l\'autre',e:'Pour chaque district et chaque année à partir de 2024, affiche district_id, annee, le total des cas et la variation en % par rapport à l\'année précédente, arrondie à une décimale. Trie par district puis par année.',h:'LAG(cas) OVER (PARTITION BY district_id ORDER BY annee) donne le total de l\'année précédente.',s:"WITH t AS (\n  SELECT district_id, annee, SUM(cas_confirmes) AS cas\n  FROM notifications\n  GROUP BY district_id, annee\n), v AS (\n  SELECT district_id, annee, cas,\n    LAG(cas) OVER (PARTITION BY district_id ORDER BY annee) AS cas_avant\n  FROM t\n)\nSELECT district_id, annee, cas,\n  ROUND(100.0 * (cas - cas_avant) / cas_avant, 1) AS variation\nFROM v\nWHERE cas_avant IS NOT NULL\nORDER BY district_id, annee;",o:1,x:'LAG lit l\'année précédente du même district. Les districts couverts par une campagne de moustiquaires baissent plus après la distribution.'}]}];
 
-// Défis Python supplémentaires
-PY.ville.push(
-{n:1,t:'Les types de colonnes',e:'Range dans resultat le type de chaque colonne de la table professionnels.',h:'L\'attribut .dtypes donne le type de chaque colonne.',s:"resultat = professionnels.dtypes",o:1,x:'object désigne du texte, int64 des entiers, float64 des décimaux. Vérifier les types évite bien des erreurs.'},
-{n:1,t:'Filtrer avec query',e:'Avec .query(), range dans resultat le pro_id et la commune_id des médecins généralistes qui exercent en MSP.',h:'df.query("colonne == \'valeur\' and autre == \'valeur\'").',s:"resultat = professionnels.query(\"mode_exercice == 'MSP' and profession == 'médecin généraliste'\")[['pro_id', 'commune_id']]",x:'query() écrit le filtre comme une phrase, proche du WHERE de SQL.'},
-{n:2,t:'Le résumé de la densité médicale',e:'Range dans resultat les statistiques descriptives de la densité médicale des communes, arrondies à deux décimales.',h:'.describe() donne effectif, moyenne, écart-type, quartiles, minimum et maximum.',s:"resultat = communes['densite_medicale'].describe().round(2)",o:1,x:'describe() équivaut à summarize, detail dans Stata.'},
-{n:2,t:'Les patients qui coûtent le plus',e:'Range dans resultat les 5 patients au total remboursé le plus élevé, avec patient_id en index, arrondi au centime.',h:'groupby puis sum puis .nlargest(5).',s:"resultat = actes.groupby('patient_id')['montant_rembourse'].sum().round(2).nlargest(5)",o:0,x:'nlargest() trie et coupe en une seule étape.'},
-{n:3,t:'Le bilan et la CSS',e:'Range dans resultat le pourcentage de patients ayant eu un bilan, selon qu\'ils sont en CSS (1) ou non (0), arrondi à une décimale.',h:'Crée une colonne booléenne avec isin, puis groupby(\'css\').',s:"avec_bilan = actes.loc[actes['code_acte'] == 'BPV', 'patient_id']\np = patients.assign(bilan=patients['patient_id'].isin(avec_bilan))\nresultat = (p.groupby('css')['bilan'].mean() * 100).round(1)",o:1,x:'assign() ajoute une colonne sans modifier la table d\'origine.'},
-{n:4,t:'L\'écart à la moyenne régionale',e:'Range dans resultat le nom de chaque commune et l\'écart entre sa densité médicale et la moyenne de sa région (colonne ecart, arrondie à deux décimales), du plus grand écart au plus petit, puis par nom.',h:'groupby(\'region\')[\'densite_medicale\'].transform(\'mean\') renvoie la moyenne de la région sur chaque ligne.',s:"c = communes.copy()\nc['ecart'] = (c['densite_medicale'] - c.groupby('region')['densite_medicale'].transform('mean')).round(2)\nresultat = c[['nom', 'ecart']].sort_values(['ecart', 'nom'], ascending=[False, True])",o:1,x:'transform() garde le nombre de lignes, contrairement à agg(). C\'est l\'équivalent de egen mean, by() dans Stata.'});
+// Défis supplémentaires, puis tri par niveau
+THEMES[0].defis.push(
+{n:1,t:'Les cinq communes les plus peuplées',e:'Affiche le nom et la population des cinq communes les plus peuplées, de la plus peuplée à la moins peuplée.',h:'ORDER BY ... DESC puis LIMIT 5.',s:"SELECT nom, population\nFROM communes\nORDER BY population DESC\nLIMIT 5;",o:1,x:'LIMIT s\'applique en dernier, après le tri.'},
+{n:1,t:'Les installations anciennes',e:'Combien de professionnels se sont installés avant le 1er janvier 2000 ?',h:'Les dates au format AAAA-MM-JJ se comparent comme du texte.',s:"SELECT COUNT(*)\nFROM professionnels\nWHERE date_installation < '2000-01-01';",x:'Le format ISO (année, mois, jour) permet de comparer des dates avec < et >.'},
+{n:1,t:'Les sages-femmes en MSP',e:'Combien de sages-femmes exercent en maison de santé pluriprofessionnelle ?',h:'Deux conditions avec AND.',s:"SELECT COUNT(*)\nFROM professionnels\nWHERE profession = 'sage-femme' AND mode_exercice = 'MSP';",x:'Chaque condition réduit l\'ensemble des lignes gardées.'},
+{n:1,t:'Les communes des saints',e:'Affiche le nom des communes dont le nom commence par « Saint », par ordre alphabétique.',h:'LIKE \'Saint%\' : le % remplace n\'importe quelle suite de caractères.',s:"SELECT nom\nFROM communes\nWHERE nom LIKE 'Saint%'\nORDER BY nom;",o:1,x:'LIKE cherche un motif. % veut dire « n\'importe quoi ensuite ».'},
+{n:2,t:'Les patients par sexe',e:'Affiche chaque valeur de sexe, y compris la valeur vide, et le nombre de patients correspondants.',h:'GROUP BY sexe : les valeurs vides forment leur propre groupe.',s:"SELECT sexe, COUNT(*) AS patients\nFROM patients\nGROUP BY sexe;",x:'NULL forme un groupe à part. Repérer les valeurs manquantes est la première étape du nettoyage.'},
+{n:2,t:'L\'âge des professionnels',e:'Affiche chaque profession et l\'âge moyen de ses membres en 2025, arrondi à une décimale, du plus âgé au plus jeune.',h:'Âge = 2025 - annee_naissance.',s:"SELECT profession, ROUND(AVG(2025 - annee_naissance), 1) AS age_moyen\nFROM professionnels\nGROUP BY profession\nORDER BY age_moyen DESC;",o:1,x:'On peut calculer à l\'intérieur d\'une fonction d\'agrégat.'},
+{n:2,t:'Le remboursement moyen par acte',e:'Affiche chaque code d\'acte et son montant moyen remboursé, arrondi au centime, par code alphabétique.',h:'AVG(montant_rembourse) par code_acte.',s:"SELECT code_acte, ROUND(AVG(montant_rembourse), 2) AS moyenne\nFROM actes\nGROUP BY code_acte\nORDER BY code_acte;",o:1,x:'Le remboursement varie pour un même acte selon que le patient est en ALD ou en CSS.'},
+{n:2,t:'Rural ou urbain',e:'Pour les communes rurales (1) et urbaines (0), affiche le nombre de communes et la densité médicale moyenne, arrondie à une décimale.',h:'GROUP BY rurale, avec deux agrégats.',s:"SELECT rurale, COUNT(*) AS communes, ROUND(AVG(densite_medicale), 1) AS densite\nFROM communes\nGROUP BY rurale;",x:'Plusieurs agrégats peuvent cohabiter dans le même SELECT.'},
+{n:3,t:'Suivis hors de leur commune',e:'Combien de patients ont un médecin traitant qui exerce dans une autre commune que la leur ?',h:'Joins patients et professionnels sur le médecin traitant, puis compare les deux commune_id.',s:"SELECT COUNT(*)\nFROM patients pa\nJOIN professionnels pr ON pr.pro_id = pa.medecin_traitant_id\nWHERE pr.commune_id <> pa.commune_id;",x:'Une jointure peut relier deux colonnes de noms différents. Les patients sans médecin traitant disparaissent avec un JOIN simple.'},
+{n:3,t:'Les bilans et la CPTS',e:'Affiche, selon l\'adhésion à une CPTS (0 ou 1), le nombre de bilans réalisés par les professionnels.',h:'actes joint à professionnels, groupé par adherent_cpts.',s:"SELECT p.adherent_cpts, COUNT(*) AS bilans\nFROM actes a\nJOIN professionnels p ON p.pro_id = a.pro_id\nWHERE a.code_acte = 'BPV'\nGROUP BY p.adherent_cpts;",x:'Un total brut dépend aussi du nombre de professionnels de chaque groupe. Il faudrait le rapporter aux effectifs pour comparer.'},
+{n:4,t:'Les suites du bilan',e:'Parmi les patients qui ont eu un bilan, quel pourcentage a eu un vaccin, un frottis ou un kit de dépistage dans les 180 jours suivants ? Arrondis à une décimale.',h:'EXISTS avec une condition sur l\'écart entre les deux dates.',s:"SELECT ROUND(100.0 * AVG(CASE WHEN EXISTS (\n    SELECT 1 FROM actes s\n    WHERE s.patient_id = b.patient_id\n      AND s.code_acte IN ('VAC', 'FCU', 'KDC')\n      AND julianday(s.date_acte) - julianday(b.date_acte) BETWEEN 1 AND 180\n  ) THEN 1 ELSE 0 END), 1) AS pct_suites\nFROM actes b\nWHERE b.code_acte = 'BPV';",x:'C\'est une première mesure de ce que le bilan déclenche. Sans groupe de comparaison, ce n\'est pas un effet.'},
+{n:4,t:'Les communes championnes',e:'Affiche les cinq communes avec le plus de bilans pour 1 000 patients résidents (nom, taux arrondi à une décimale), du plus haut au plus bas, puis par nom.',h:'Compte les patients et les bilans par commune avec un LEFT JOIN, puis divise.',s:"SELECT c.nom,\n  ROUND(1000.0 * COUNT(a.acte_id) / COUNT(DISTINCT p.patient_id), 1) AS taux\nFROM communes c\nJOIN patients p ON p.commune_id = c.commune_id\nLEFT JOIN actes a ON a.patient_id = p.patient_id AND a.code_acte = 'BPV'\nGROUP BY c.commune_id, c.nom\nORDER BY taux DESC, c.nom\nLIMIT 5;",o:1,x:'COUNT(a.acte_id) compte les bilans, COUNT(DISTINCT p.patient_id) les patients. Sur de petits effectifs, ces taux varient beaucoup.'});
 
-PY.hopital.push(
-{n:1,t:'Le CHU en 2025',e:'Range dans resultat le nombre de séjours de l\'établissement 1 commencés en 2025.',h:'Deux conditions avec &.',s:"resultat = ((sejours['etab_id'] == 1) & (sejours['date_entree'].str[:4] == '2025')).sum()",o:1,x:'Deux conditions, chacune entre parenthèses.'},
-{n:1,t:'Combien de diagnostics différents ?',e:'Range dans resultat le nombre de codes CIM différents présents dans les séjours.',h:'.nunique().',s:"resultat = sejours['code_cim'].nunique()",o:1,x:'nunique() compte les valeurs distinctes.'},
-{n:2,t:'Les durées en classes',e:'Range dans resultat le nombre de séjours par classe de durée : 0 à 3 jours, 4 à 7 jours, 8 à 14 jours, 15 jours et plus. Garde l\'ordre des classes.',h:'pd.cut(duree, bins=[0, 4, 8, 15, 1000], right=False, labels=[...]).',s:"duree = (pd.to_datetime(sejours['date_sortie']) - pd.to_datetime(sejours['date_entree'])).dt.days\nclasses = pd.cut(duree, bins=[0, 4, 8, 15, 1000], right=False,\n                 labels=['0 à 3 jours', '4 à 7 jours', '8 à 14 jours', '15 jours et plus'])\nresultat = classes.value_counts(sort=False)",o:1,x:'right=False ferme les classes à gauche : [4, 8) contient 4 à 7, pas 8.'},
-{n:2,t:'Le coût médian',e:'Range dans resultat le coût médian d\'un séjour selon le mode d\'entrée.',h:'.median() au lieu de .mean().',s:"resultat = sejours.groupby('mode_entree')['cout'].median()",o:1,x:'La médiane résiste aux séjours très chers, contrairement à la moyenne.'},
-{n:3,t:'L\'âge par diagnostic',e:'Range dans resultat l\'âge moyen à l\'entrée par code CIM, arrondi à une décimale, du plus âgé au plus jeune.',h:'Fusionne avec patients, âge = année d\'entrée moins année de naissance.',s:"m = sejours.merge(patients, on='patient_id')\nm['age'] = m['date_entree'].str[:4].astype(int) - m['annee_naissance']\nresultat = m.groupby('code_cim')['age'].mean().round(1).sort_values(ascending=False)",o:0,x:'astype(int) convertit le texte de l\'année en nombre.'},
-{n:4,t:'Le coût par statut et mode d\'entrée',e:'Range dans resultat un tableau du coût moyen des séjours, arrondi à l\'euro, avec le statut de l\'établissement en lignes et le mode d\'entrée en colonnes.',h:'Fusionne avec etablissements, puis pivot_table(index=..., columns=..., values=\'cout\', aggfunc=\'mean\').',s:"m = sejours.merge(etablissements, on='etab_id')\nresultat = m.pivot_table(index='statut', columns='mode_entree', values='cout', aggfunc='mean').round(0)",o:1,x:'pivot_table croise deux variables et résume une troisième.'});
+THEMES[1].defis.push(
+{n:1,t:'Les patients très âgés',e:'Combien de patients sont nés avant 1935 ?',h:'WHERE annee_naissance < 1935.',s:"SELECT COUNT(*)\nFROM patients\nWHERE annee_naissance < 1935;",x:'Un filtre sur un nombre entier.'},
+{n:1,t:'Les séjours programmés de 2024',e:'Combien de séjours programmés ont commencé en 2024 ?',h:'date_entree LIKE \'2024%\' ou BETWEEN.',s:"SELECT COUNT(*)\nFROM sejours\nWHERE mode_entree = 'programmé'\n  AND date_entree BETWEEN '2024-01-01' AND '2024-12-31';",x:'BETWEEN inclut les deux bornes.'},
+{n:1,t:'Les diagnostics de cancer',e:'Affiche le code et le libellé des diagnostics du chapitre Tumeurs, par code.',h:'WHERE chapitre = \'Tumeurs\'.',s:"SELECT code_cim, libelle\nFROM diagnostics\nWHERE chapitre = 'Tumeurs'\nORDER BY code_cim;",o:1,x:'Une table de référence courte, à filtrer.'},
+{n:1,t:'Les séjours les plus chers',e:'Affiche le sejour_id et le coût des cinq séjours les plus chers, du plus cher au moins cher.',h:'ORDER BY cout DESC LIMIT 5.',s:"SELECT sejour_id, cout\nFROM sejours\nORDER BY cout DESC\nLIMIT 5;",o:1,x:'Le tri puis la coupe.'},
+{n:2,t:'Établissement et mode d\'entrée',e:'Affiche etab_id, mode_entree et le nombre de séjours, trié par etab_id puis mode_entree.',h:'GROUP BY sur deux colonnes.',s:"SELECT etab_id, mode_entree, COUNT(*) AS sejours\nFROM sejours\nGROUP BY etab_id, mode_entree\nORDER BY etab_id, mode_entree;",o:1,x:'Un groupe par combinaison des deux colonnes.'},
+{n:2,t:'Le coût selon la sortie',e:'Affiche chaque mode de sortie et le coût moyen du séjour, arrondi à l\'euro.',h:'GROUP BY mode_sortie.',s:"SELECT mode_sortie, ROUND(AVG(cout)) AS cout_moyen\nFROM sejours\nGROUP BY mode_sortie;",x:'Les séjours terminés par un décès sont souvent plus lourds.'},
+{n:2,t:'Les grands consommateurs de soins',e:'Combien de patients ont eu au moins 3 séjours ?',h:'Une sous-requête qui regroupe par patient avec HAVING, puis un COUNT autour.',s:"SELECT COUNT(*)\nFROM (\n  SELECT patient_id\n  FROM sejours\n  GROUP BY patient_id\n  HAVING COUNT(*) >= 3\n);",x:'On compte les lignes du résultat d\'une autre requête.'},
+{n:3,t:'Hospitalisés loin de chez eux',e:'Combien de séjours ont eu lieu dans un établissement d\'une autre région que celle du patient ?',h:'Deux jointures, puis compare les deux colonnes region.',s:"SELECT COUNT(*)\nFROM sejours s\nJOIN patients p ON p.patient_id = s.patient_id\nJOIN etablissements e ON e.etab_id = s.etab_id\nWHERE p.region <> e.region;",x:'Deux tables ont une colonne region : le préfixe p. ou e. dit laquelle on lit.'},
+{n:3,t:'La mortalité par diagnostic',e:'Affiche le libellé de chaque diagnostic et le pourcentage de séjours terminés par un décès, arrondi à une décimale, du plus élevé au plus faible, puis par libellé.',h:'AVG(CASE WHEN mode_sortie = \'décès\' THEN 1.0 ELSE 0 END).',s:"SELECT d.libelle,\n  ROUND(100.0 * AVG(CASE WHEN s.mode_sortie = 'décès' THEN 1 ELSE 0 END), 1) AS pct_deces\nFROM sejours s\nJOIN diagnostics d ON d.code_cim = s.code_cim\nGROUP BY d.libelle\nORDER BY pct_deces DESC, d.libelle;",o:1,x:'Un taux brut ne tient pas compte de l\'âge des patients. Il faudrait le standardiser pour comparer.'},
+{n:3,t:'Les actes par établissement',e:'Affiche le nom de chaque établissement et le nombre d\'actes hospitaliers réalisés, du plus grand au plus petit, puis par nom.',h:'actes_hospitaliers, sejours, etablissements.',s:"SELECT e.nom, COUNT(*) AS actes\nFROM actes_hospitaliers a\nJOIN sejours s ON s.sejour_id = a.sejour_id\nJOIN etablissements e ON e.etab_id = s.etab_id\nGROUP BY e.nom\nORDER BY actes DESC, e.nom;",o:1,x:'L\'acte ne connaît que son séjour, et le séjour connaît son établissement.'},
+{n:4,t:'Le délai entre deux séjours',e:'Quel est le délai moyen, en jours, entre la sortie d\'un séjour et l\'entrée dans le séjour suivant du même patient ? Arrondis à une décimale.',h:'LEAD(date_entree) par patient, puis la moyenne des écarts non vides.',s:"WITH s AS (\n  SELECT date_sortie,\n    LEAD(date_entree) OVER (PARTITION BY patient_id ORDER BY date_entree) AS suivante\n  FROM sejours\n)\nSELECT ROUND(AVG(julianday(suivante) - julianday(date_sortie)), 1) AS delai_moyen\nFROM s\nWHERE suivante IS NOT NULL;",x:'Le dernier séjour de chaque patient n\'a pas de suivant : LEAD renvoie vide, que le WHERE écarte.'},
+{n:4,t:'La part de chaque établissement',e:'Affiche le nom, la région, le nombre de séjours de chaque établissement et sa part dans les séjours de sa région, en % arrondi à une décimale. Trie par région puis par nom.',h:'SUM(COUNT(*)) OVER (PARTITION BY region) donne le total de la région.',s:"SELECT e.nom, e.region, COUNT(*) AS sejours,\n  ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY e.region), 1) AS part\nFROM sejours s\nJOIN etablissements e ON e.etab_id = s.etab_id\nGROUP BY e.etab_id, e.nom, e.region\nORDER BY e.region, e.nom;",o:1,x:'La fenêtre calcule un total par région sans fusionner les établissements.'},
+{n:4,t:'Le classement des coûts',e:'Affiche chaque code CIM, son coût total et son rang (1 pour le plus coûteux) avec DENSE_RANK. Trie par rang.',h:'DENSE_RANK() OVER (ORDER BY SUM(cout) DESC).',s:"SELECT code_cim, SUM(cout) AS cout_total,\n  DENSE_RANK() OVER (ORDER BY SUM(cout) DESC) AS rang\nFROM sejours\nGROUP BY code_cim\nORDER BY rang;",x:'DENSE_RANK ne saute pas de rang après une égalité, contrairement à RANK.'});
 
-PY.togo.push(
-{n:1,t:'La taille des ménages',e:'Range dans resultat les statistiques descriptives de la taille des ménages, arrondies à deux décimales.',h:'.describe().',s:"resultat = menages['taille'].describe().round(2)",o:1,x:'Un premier coup d\'œil sur la distribution.'},
-{n:1,t:'Les ménages les plus aisés',e:'Range dans resultat le menage_id et la dépense annuelle des 5 ménages qui dépensent le plus.',h:'df.nlargest(5, \'colonne\').',s:"resultat = menages.nlargest(5, 'depense_annuelle')[['menage_id', 'depense_annuelle']]",o:1,x:'nlargest sur un DataFrame garde toutes les colonnes de la ligne.'},
-{n:2,t:'Maladie et recours',e:'Range dans resultat un tableau croisé du nombre d\'épisodes par maladie (en lignes) et par recours (0 ou 1, en colonnes).',h:'pd.crosstab.',s:"resultat = pd.crosstab(episodes['maladie'], episodes['a_consulte'])",o:1,x:'Un tableau de contingence.'},
-{n:2,t:'La dépense médiane selon le recours',e:'Range dans resultat la dépense médiane par épisode, selon qu\'il y a eu recours aux soins (1) ou non (0).',h:'groupby(\'a_consulte\')[\'depense\'].median().',s:"resultat = episodes.groupby('a_consulte')['depense'].median()",o:1,x:'Sans recours, la dépense vient surtout de l\'automédication.'},
-{n:3,t:'Les jeunes enfants et les soins',e:'Range dans resultat, par nom de région, le pourcentage d\'épisodes avec recours chez les enfants de moins de 5 ans, arrondi à une décimale, du plus élevé au plus faible.',h:'Fusionne episodes, individus, menages et regions, puis filtre age < 5.',s:"m = (episodes.merge(individus, on='individu_id')\n     .merge(menages, on='menage_id')\n     .merge(regions, on='region_id'))\nm = m[m['age'] < 5]\nresultat = (m.groupby('nom')['a_consulte'].mean() * 100).round(1).sort_values(ascending=False)",o:0,x:'On peut enchaîner plusieurs merge entre parenthèses, une étape par ligne.'},
-{n:4,t:'La dépense de santé par tête',e:'Range dans resultat la dépense de santé moyenne par personne et par quintile (dépense de santé du ménage divisée par sa taille), arrondie au franc, en comptant les ménages sans dépense.',h:'Somme par ménage, fusion à gauche, fillna(0), puis divise par taille.',s:"dep = episodes.merge(individus, on='individu_id').groupby('menage_id')['depense'].sum()\nm = menages.merge(dep.rename('dep_sante'), on='menage_id', how='left').fillna({'dep_sante': 0})\nm['par_tete'] = m['dep_sante'] / m['taille']\nresultat = m.groupby('quintile')['par_tete'].mean().round(0)",o:1,x:'Ramener la dépense à la taille du ménage permet de comparer des ménages de tailles différentes.'});
+THEMES[2].defis.push(
+{n:1,t:'Les grands ménages',e:'Combien de ménages comptent plus de 6 personnes ?',h:'WHERE taille > 6.',s:"SELECT COUNT(*)\nFROM menages\nWHERE taille > 6;",x:'Un filtre strict : 6 est exclu.'},
+{n:1,t:'Les jeunes enfants',e:'Combien d\'enfants de moins de 5 ans compte l\'enquête ?',h:'WHERE age < 5.',s:"SELECT COUNT(*)\nFROM individus\nWHERE age < 5;",x:'Les moins de 5 ans sont les plus exposés au paludisme.'},
+{n:1,t:'Les épisodes les plus coûteux',e:'Affiche l\'episode_id, la maladie et la dépense des épisodes qui ont coûté plus de 300 000 FCFA, du plus cher au moins cher, puis par episode_id.',h:'WHERE depense > 300000.',s:"SELECT episode_id, maladie, depense\nFROM episodes\nWHERE depense > 300000\nORDER BY depense DESC, episode_id;",o:1,x:'Quelques épisodes très chers suffisent à faire basculer un ménage dans la dépense catastrophique.'},
+{n:2,t:'La taille selon le milieu',e:'Affiche le milieu et la taille moyenne des ménages, arrondie à une décimale.',h:'GROUP BY milieu.',s:"SELECT milieu, ROUND(AVG(taille), 1) AS taille_moyenne\nFROM menages\nGROUP BY milieu;",x:'Un agrégat par groupe.'},
+{n:2,t:'La maladie au fil des mois',e:'Affiche chaque mois et le nombre d\'épisodes de maladie, par mois croissant.',h:'GROUP BY mois.',s:"SELECT mois, COUNT(*) AS episodes\nFROM episodes\nGROUP BY mois\nORDER BY mois;",o:1,x:'Dans cette base fictive, les épisodes sont répartis au hasard sur l\'année.'},
+{n:2,t:'Le budget par quintile',e:'Affiche chaque quintile et la dépense annuelle moyenne des ménages, arrondie au franc, par quintile croissant.',h:'AVG(depense_annuelle).',s:"SELECT quintile, ROUND(AVG(depense_annuelle)) AS depense_moyenne\nFROM menages\nGROUP BY quintile\nORDER BY quintile;",o:1,x:'Le quintile se construit justement à partir du niveau de vie.'},
+{n:2,t:'L\'assurance par âge',e:'Affiche quatre tranches d\'âge (0-4, 5-14, 15-59, 60 et plus) avec le pourcentage d\'assurés, arrondi à une décimale, de la plus jeune à la plus âgée.',h:'Crée la tranche avec CASE dans le SELECT, regroupe dessus, et trie par MIN(age).',s:"SELECT CASE WHEN age < 5 THEN '0-4'\n            WHEN age < 15 THEN '5-14'\n            WHEN age < 60 THEN '15-59'\n            ELSE '60 et plus' END AS tranche,\n  ROUND(100.0 * AVG(assure), 1) AS pct_assures\nFROM individus\nGROUP BY tranche\nORDER BY MIN(age);",o:1,x:'CASE crée une nouvelle variable à la volée. ORDER BY MIN(age) remet les tranches dans l\'ordre des âges.'},
+{n:3,t:'L\'assurance change-t-elle le recours ?',e:'Affiche, pour les assurés (1) et les non-assurés (0), le pourcentage d\'épisodes avec recours aux soins, arrondi à une décimale.',h:'episodes joint à individus, groupé par assure.',s:"SELECT i.assure, ROUND(100.0 * AVG(e.a_consulte), 1) AS pct_recours\nFROM episodes e\nJOIN individus i ON i.individu_id = e.individu_id\nGROUP BY i.assure;",x:'Les assurés sont aussi plus riches en moyenne : l\'écart brut mélange l\'effet de l\'assurance et celui du revenu.'},
+{n:3,t:'Pourquoi les plus pauvres renoncent',e:'Pour les ménages du premier quintile, affiche chaque raison de non-recours et son nombre d\'épisodes, de la plus fréquente à la moins fréquente.',h:'Trois tables, et deux filtres : quintile = 1 et raison non vide.',s:"SELECT e.raison_non_recours, COUNT(*) AS episodes\nFROM episodes e\nJOIN individus i ON i.individu_id = e.individu_id\nJOIN menages m ON m.menage_id = i.menage_id\nWHERE m.quintile = 1 AND e.raison_non_recours IS NOT NULL\nGROUP BY e.raison_non_recours\nORDER BY episodes DESC;",o:1,x:'Le manque d\'argent domine chez les plus pauvres.'},
+{n:3,t:'Le paludisme par région',e:'Affiche le nom de chaque région et son nombre d\'épisodes de paludisme, du plus grand au plus petit, puis par nom.',h:'episodes, individus, menages, regions.',s:"SELECT r.nom, COUNT(*) AS episodes\nFROM episodes e\nJOIN individus i ON i.individu_id = e.individu_id\nJOIN menages m ON m.menage_id = i.menage_id\nJOIN regions r ON r.region_id = m.region_id\nWHERE e.maladie = 'paludisme'\nGROUP BY r.nom\nORDER BY episodes DESC, r.nom;",o:1,x:'Trois jointures en chaîne pour remonter de l\'épisode à la région.'},
+{n:4,t:'Les ménages épargnés',e:'Quel pourcentage des ménages n\'a déclaré aucun épisode de maladie ? Arrondis à une décimale.',h:'NOT EXISTS sur une sous-requête qui relie episodes et individus.',s:"SELECT ROUND(100.0 * AVG(CASE WHEN NOT EXISTS (\n    SELECT 1 FROM episodes e\n    JOIN individus i ON i.individu_id = e.individu_id\n    WHERE i.menage_id = m.menage_id\n  ) THEN 1 ELSE 0 END), 1) AS pct_sans_episode\nFROM menages m;",x:'Une sous-requête corrélée : elle est évaluée pour chaque ménage.'},
+{n:4,t:'Où va l\'argent de la santé ?',e:'Pour chaque lieu de soins, affiche la dépense totale et sa part dans la dépense totale de tous les lieux, en % arrondi à une décimale, de la plus grande à la plus petite.',h:'SUM(SUM(depense)) OVER () donne le total général.',s:"SELECT lieu, SUM(depense) AS total,\n  ROUND(100.0 * SUM(depense) / SUM(SUM(depense)) OVER (), 1) AS part\nFROM episodes\nWHERE lieu IS NOT NULL\nGROUP BY lieu\nORDER BY total DESC;",o:1,x:'OVER () sans partition porte sur tout le résultat.'},
+{n:4,t:'Le ménage le plus touché par région',e:'Pour chaque région, affiche son nom, le menage_id qui a eu le plus d\'épisodes et ce nombre. En cas d\'égalité, garde le plus petit menage_id. Trie par nom de région.',h:'Compte par ménage, puis ROW_NUMBER par région.',s:"WITH t AS (\n  SELECT r.nom, m.menage_id, COUNT(*) AS episodes,\n    ROW_NUMBER() OVER (PARTITION BY r.region_id ORDER BY COUNT(*) DESC, m.menage_id) AS rang\n  FROM episodes e\n  JOIN individus i ON i.individu_id = e.individu_id\n  JOIN menages m ON m.menage_id = i.menage_id\n  JOIN regions r ON r.region_id = m.region_id\n  GROUP BY r.region_id, r.nom, m.menage_id\n)\nSELECT nom, menage_id, episodes\nFROM t\nWHERE rang = 1\nORDER BY nom;",o:1,x:'Même schéma que tous les « meilleur de chaque groupe » : compter, classer, garder le rang 1.'});
 
-PY.palu.push(
-{n:1,t:'Les colonnes des notifications',e:'Range dans resultat la liste des noms de colonnes de la table notifications.',h:'.columns, que tu peux transformer en liste avec list().',s:"resultat = list(notifications.columns)",o:1,x:'Connaître les colonnes, c\'est le début de toute analyse.'},
-{n:1,t:'Les semaines calmes',e:'Range dans resultat le nombre de couples district-semaine avec moins de 5 cas confirmés.',h:'cas_confirmes < 5.',s:"resultat = (notifications['cas_confirmes'] < 5).sum()",o:1,x:'Peu de cas peut vouloir dire peu de paludisme, ou peu de tests réalisés.'},
-{n:2,t:'Le district le plus touché en 2024',e:'Range dans resultat le district_id qui a compté le plus de cas en 2024.',h:'groupby, sum, puis idxmax().',s:"n = notifications[notifications['annee'] == 2024]\nresultat = n.groupby('district_id')['cas_confirmes'].sum().idxmax()",o:1,x:'idxmax renvoie l\'étiquette du maximum.'},
-{n:2,t:'Le bilan annuel des tests',e:'Range dans resultat un tableau par année avec trois colonnes : tests (total), cas (total) et positivite (en %, arrondie à une décimale).',h:'Agrège avec agg, puis ajoute la colonne positivite.',s:"t = notifications.groupby('annee').agg(tests=('tests_realises', 'sum'), cas=('cas_confirmes', 'sum'))\nt['positivite'] = (t['cas'] / t['tests'] * 100).round(1)\nresultat = t",o:1,x:'On résume d\'abord, puis on calcule sur les colonnes résumées.'},
-{n:3,t:'Les cas par zone et par année',e:'Range dans resultat un tableau du total des cas avec la zone en lignes et l\'année en colonnes.',h:'Fusionne avec districts, puis pivot_table(..., aggfunc=\'sum\').',s:"m = notifications.merge(districts, on='district_id')\nresultat = m.pivot_table(index='zone', columns='annee', values='cas_confirmes', aggfunc='sum')",o:1,x:'Un tableau croisé prêt pour un rapport.'},
-{n:4,t:'Le cumul à mi-année',e:'Range dans resultat, pour chaque district_id, le cumul des cas de 2025 atteint à la semaine 26.',h:'Trie par district et semaine, groupby(\'district_id\')[\'cas_confirmes\'].cumsum(), puis garde la semaine 26.',s:"n = notifications[notifications['annee'] == 2025].sort_values(['district_id', 'semaine']).copy()\nn['cumul'] = n.groupby('district_id')['cas_confirmes'].cumsum()\nresultat = n.loc[n['semaine'] == 26, ['district_id', 'cumul']]",o:0,x:'Un cumul par groupe repart de zéro pour chaque district.'});
+THEMES[3].defis.push(
+{n:1,t:'Les grands districts',e:'Affiche le nom des districts de plus de 300 000 habitants, par ordre alphabétique.',h:'WHERE population > 300000.',s:"SELECT nom\nFROM districts\nWHERE population > 300000\nORDER BY nom;",o:1,x:'Un filtre puis un tri alphabétique.'},
+{n:1,t:'Les semaines chargées de 2025',e:'Combien de couples district-semaine de 2025 dépassent 100 cas confirmés ?',h:'Deux conditions : l\'année et le nombre de cas.',s:"SELECT COUNT(*)\nFROM notifications\nWHERE annee = 2025 AND cas_confirmes > 100;",x:'Ces semaines tombent presque toutes en saison des pluies.'},
+{n:1,t:'Les campagnes de 2025',e:'Affiche le district_id, la date de début et le nombre de moustiquaires des campagnes de 2025, par date.',h:'date_debut LIKE \'2025%\'.',s:"SELECT district_id, date_debut, moustiquaires\nFROM campagnes\nWHERE date_debut LIKE '2025%'\nORDER BY date_debut;",o:1,x:'LIKE sur une date texte permet de filtrer une année.'},
+{n:1,t:'Les longues ruptures',e:'Combien de mois-district comptent plus de 7 jours de rupture de TDR ?',h:'WHERE ruptures_jours > 7.',s:"SELECT COUNT(*)\nFROM stocks_tdr\nWHERE ruptures_jours > 7;",x:'Une rupture d\'une semaine empêche de confirmer des cas.'},
+{n:2,t:'Les décès par année',e:'Affiche chaque année et le total des décès notifiés, par année croissante.',h:'SUM(deces).',s:"SELECT annee, SUM(deces) AS deces\nFROM notifications\nGROUP BY annee\nORDER BY annee;",o:1,x:'Un total par année.'},
+{n:2,t:'L\'effort de test',e:'Pour 2024, affiche chaque district_id et le nombre moyen de tests réalisés par semaine, arrondi à l\'unité, par district_id.',h:'AVG(tests_realises) avec WHERE annee = 2024.',s:"SELECT district_id, ROUND(AVG(tests_realises)) AS tests_semaine\nFROM notifications\nWHERE annee = 2024\nGROUP BY district_id\nORDER BY district_id;",o:1,x:'Une moyenne hebdomadaire par district.'},
+{n:2,t:'La semaine la plus lourde',e:'En 2025, quelle semaine a compté le plus de cas, tous districts réunis ? Affiche la semaine et le total.',h:'Regroupe par semaine, trie par total décroissant, garde la première ligne.',s:"SELECT semaine, SUM(cas_confirmes) AS cas\nFROM notifications\nWHERE annee = 2025\nGROUP BY semaine\nORDER BY cas DESC\nLIMIT 1;",o:1,x:'ORDER BY sur un agrégat, puis LIMIT 1 pour le maximum.'},
+{n:3,t:'La létalité par zone',e:'Affiche chaque zone et le nombre de décès pour 1 000 cas confirmés, arrondi à deux décimales, du plus élevé au plus faible.',h:'1000.0 * SUM(deces) / SUM(cas_confirmes), avec une jointure vers districts.',s:"SELECT d.zone,\n  ROUND(1000.0 * SUM(n.deces) / SUM(n.cas_confirmes), 2) AS letalite\nFROM notifications n\nJOIN districts d ON d.district_id = n.district_id\nGROUP BY d.zone\nORDER BY letalite DESC;",o:1,x:'La létalité rapporte les décès aux cas, l\'incidence rapporte les cas à la population.'},
+{n:3,t:'La couverture en moustiquaires',e:'Pour les districts qui ont eu une campagne, affiche le nom et le nombre de moustiquaires par habitant, arrondi à deux décimales, du plus haut au plus bas, puis par nom.',h:'campagnes joint à districts. Multiplie par 1.0 pour éviter la division entière.',s:"SELECT d.nom, ROUND(1.0 * c.moustiquaires / d.population, 2) AS par_habitant\nFROM campagnes c\nJOIN districts d ON d.district_id = c.district_id\nORDER BY par_habitant DESC, d.nom;",o:1,x:'En SQLite, entier divisé par entier donne un entier. Le 1.0 force une division décimale.'},
+{n:3,t:'Les trimestres par zone',e:'Pour 2025, affiche chaque zone, le trimestre (1 à 4, semaines 1-13, 14-26, 27-39, 40-52) et le total des cas, trié par zone puis trimestre.',h:'Trimestre = (semaine - 1) / 13 + 1 en division entière.',s:"SELECT d.zone, (n.semaine - 1) / 13 + 1 AS trimestre, SUM(n.cas_confirmes) AS cas\nFROM notifications n\nJOIN districts d ON d.district_id = n.district_id\nWHERE n.annee = 2025\nGROUP BY d.zone, trimestre\nORDER BY d.zone, trimestre;",o:1,x:'Ici la division entière est utile : elle range chaque semaine dans son trimestre.'},
+{n:4,t:'Avec ou sans campagne',e:'Comparer l\'évolution des cas entre 2023 et 2025 pour les districts avec campagne (1) et sans campagne (0) : affiche le groupe et la variation en %, arrondie à une décimale.',h:'Crée l\'indicatrice avec EXISTS, puis additionne les cas de 2023 et de 2025 avec des CASE.',s:"WITH g AS (\n  SELECT d.district_id,\n    CASE WHEN EXISTS (SELECT 1 FROM campagnes c WHERE c.district_id = d.district_id) THEN 1 ELSE 0 END AS campagne\n  FROM districts d\n)\nSELECT g.campagne,\n  ROUND(100.0 * (SUM(CASE WHEN n.annee = 2025 THEN n.cas_confirmes ELSE 0 END)\n               - SUM(CASE WHEN n.annee = 2023 THEN n.cas_confirmes ELSE 0 END))\n        / SUM(CASE WHEN n.annee = 2023 THEN n.cas_confirmes ELSE 0 END), 1) AS variation\nFROM notifications n\nJOIN g ON g.district_id = n.district_id\nGROUP BY g.campagne\nORDER BY g.campagne;",o:1,x:'C\'est l\'idée d\'une différence de différences, en version descriptive. Les districts ciblés ne sont pas choisis au hasard.'},
+{n:4,t:'Les semaines d\'alerte',e:'En 2025, combien de couples district-semaine dépassent le double de la moyenne hebdomadaire de leur district sur l\'année ?',h:'AVG(cas_confirmes) OVER (PARTITION BY district_id) donne la moyenne du district à côté de chaque semaine.',s:"WITH t AS (\n  SELECT cas_confirmes,\n    AVG(cas_confirmes) OVER (PARTITION BY district_id) AS moyenne\n  FROM notifications\n  WHERE annee = 2025\n)\nSELECT COUNT(*)\nFROM t\nWHERE cas_confirmes > 2 * moyenne;",x:'Un seuil d\'alerte simple. Les systèmes réels comparent plutôt chaque semaine à la même semaine des années précédentes.'},
+{n:4,t:'Le poids de chaque district dans sa zone',e:'Pour 2025, affiche le nom, la zone, les cas et la part du district dans les cas de sa zone, en % arrondi à une décimale. Trie par zone puis par part décroissante.',h:'SUM(SUM(cas_confirmes)) OVER (PARTITION BY zone).',s:"SELECT d.nom, d.zone, SUM(n.cas_confirmes) AS cas,\n  ROUND(100.0 * SUM(n.cas_confirmes) / SUM(SUM(n.cas_confirmes)) OVER (PARTITION BY d.zone), 1) AS part\nFROM notifications n\nJOIN districts d ON d.district_id = n.district_id\nWHERE n.annee = 2025\nGROUP BY d.district_id, d.nom, d.zone\nORDER BY d.zone, part DESC;",o:1,x:'Une fenêtre sur un agrégat : le total de la zone apparaît sur chaque ligne de district.'});
 
-PY.mutuelle.push(
-{n:1,t:'Les adhérents de plus de 70 ans',e:'Range dans resultat le nombre d\'adhérents âgés de plus de 70 ans en 2025.',h:'Âge = 2025 - annee_naissance.',s:"resultat = (2025 - adherents['annee_naissance'] > 70).sum()",o:1,x:'Un calcul et une comparaison sur toute la colonne.'},
-{n:1,t:'Les types de soins',e:'Range dans resultat la liste des types de soins, sans doublon, par ordre alphabétique.',h:'drop_duplicates puis sort_values.',s:"resultat = remboursements['type_soin'].drop_duplicates().sort_values()",o:1,x:'Une liste de référence.'},
-{n:2,t:'Les frais moyens par type',e:'Range dans resultat les frais réels moyens par type de soin, arrondis au centime, du plus élevé au plus faible.',h:'groupby, mean, round, sort_values.',s:"resultat = remboursements.groupby('type_soin')['frais_reels'].mean().round(2).sort_values(ascending=False)",o:0,x:'L\'hospitalisation coûte en moyenne bien plus qu\'une consultation.'},
-{n:2,t:'Les remboursements par trimestre',e:'Range dans resultat le total remboursé en 2025 par trimestre (1 à 4), arrondi à l\'euro.',h:'pd.to_datetime puis .dt.quarter.',s:"r = remboursements[remboursements['date_soin'].str[:4] == '2025']\ntrimestre = pd.to_datetime(r['date_soin']).dt.quarter\nresultat = r.groupby(trimestre)['montant_rembourse'].sum().round(0)",o:1,x:'Le préfixe .dt donne accès à l\'année, au mois, au trimestre ou au jour de la semaine.'},
-{n:3,t:'Le reste à charge par formule',e:'Range dans resultat le reste à charge moyen par remboursement (frais réels moins montant remboursé), par nom de formule, arrondi au centime, du plus élevé au plus faible.',h:'Fusionne remboursements, adherents et formules.',s:"m = remboursements.merge(adherents, on='adherent_id').merge(formules, on='formule_id')\nm['reste'] = m['frais_reels'] - m['montant_rembourse']\nresultat = m.groupby('nom')['reste'].mean().round(2).sort_values(ascending=False)",o:0,x:'La formule Essentiel coûte moins cher, mais laisse plus à payer.'},
-{n:4,t:'Les mauvais payeurs',e:'Range dans resultat le nombre d\'adhérents qui ont plus de 3 cotisations impayées.',h:'Filtre les impayées, compte par adhérent avec value_counts(), puis compare à 3.',s:"impayees = cotisations[cotisations['statut'] == 'impayée']\nresultat = (impayees['adherent_id'].value_counts() > 3).sum()",o:1,x:'value_counts() sur un identifiant compte les lignes par individu.'});
+THEMES.forEach(t=>t.defis.sort((a,b)=>a.n-b.n));
 
-PY.banque.push(
-{n:1,t:'Les prêts de 2025',e:'Range dans resultat le nombre de prêts accordés en 2025.',h:'.str[:4] == \'2025\'.',s:"resultat = (prets['date_octroi'].str[:4] == '2025').sum()",o:1,x:'Une comparaison sur une partie du texte.'},
-{n:1,t:'Le revenu médian',e:'Range dans resultat le revenu mensuel médian des clients.',h:'.median().',s:"resultat = clients['revenu_mensuel'].median()",o:1,x:'Le revenu médian sépare les clients en deux moitiés.'},
-{n:2,t:'Les montants prêtés par objet',e:'Range dans resultat le montant total prêté par objet, du plus élevé au plus faible.',h:'groupby, sum, sort_values.',s:"resultat = prets.groupby('objet')['montant'].sum().sort_values(ascending=False)",o:1,x:'L\'immobilier représente l\'essentiel des encours d\'une banque de détail.'},
-{n:3,t:'Le revenu des emprunteurs en défaut',e:'Range dans resultat le revenu mensuel moyen des emprunteurs, arrondi à l\'euro, selon que le prêt est en défaut (True) ou non (False).',h:'Regroupe sur la série booléenne statut == \'défaut\'.',s:"m = prets.merge(clients, on='client_id')\nresultat = m.groupby(m['statut'] == 'défaut')['revenu_mensuel'].mean().round(0)",o:1,x:'On peut regrouper sur une condition, pas seulement sur une colonne.'},
-{n:3,t:'Les clients multi-emprunteurs',e:'Range dans resultat le nombre de clients qui ont plus d\'un prêt.',h:'value_counts() sur client_id, puis compare à 1.',s:"resultat = (prets['client_id'].value_counts() > 1).sum()",o:1,x:'value_counts() sur une clé étrangère compte les lignes par client.'},
-{n:4,t:'Le taux d\'effort cumulé',e:'Range dans resultat le nombre de clients dont la somme des mensualités de tous leurs prêts dépasse 35 % du revenu mensuel.',h:'Somme les mensualités par client, fusionne avec clients, puis compare.',s:"mens = prets.groupby('client_id')['mensualite'].sum()\nm = clients.merge(mens.rename('total_mens'), on='client_id')\nresultat = (m['total_mens'] / m['revenu_mensuel'] > 0.35).sum()",o:1,x:'Le taux d\'effort se calcule sur l\'ensemble des crédits d\'un client, pas prêt par prêt.'},
-{n:4,t:'Le défaut selon l\'ancienneté',e:'Range dans resultat le taux de défaut (en %, arrondi à une décimale) selon l\'ancienneté du client à la banque : moins de 2 ans, 2 à 4 ans, 5 à 9 ans, 10 ans et plus. Garde l\'ordre des classes.',h:'pd.cut sur anciennete_banque avec right=False, puis groupby(..., observed=True).',s:"m = prets.merge(clients, on='client_id')\nclasse = pd.cut(m['anciennete_banque'], bins=[0, 2, 5, 10, 100], right=False,\n                labels=['moins de 2 ans', '2 à 4 ans', '5 à 9 ans', '10 ans et plus'])\nresultat = ((m['statut'] == 'défaut').groupby(classe, observed=True).mean() * 100).round(1)",o:1,x:'Découper une variable continue en classes permet de voir si le risque varie avec elle. Regarde la taille des écarts avant de conclure : de petits écarts sur peu de défauts peuvent venir du hasard.'},
-{n:4,t:'Le délai avant le premier gros retard',e:'Pour les prêts qui ont connu un retard de plus de 30 jours, range dans resultat le délai moyen en mois entre l\'octroi et la première échéance concernée, arrondi à une décimale.',h:'Première date par prêt avec groupby(...).min(), fusion avec prets, puis différence en mois avec .dt.year et .dt.month.',s:"e = echeances[echeances['jours_retard'] > 30]\npremier = pd.to_datetime(e.groupby('pret_id')['date_echeance'].min())\nm = prets.set_index('pret_id').join(premier.rename('premier'), how='inner')\noctroi = pd.to_datetime(m['date_octroi'])\nmois = (m['premier'].dt.year - octroi.dt.year) * 12 + (m['premier'].dt.month - octroi.dt.month)\nresultat = round(mois.mean(), 1)",o:1,x:'join() fusionne sur l\'index. Le délai avant défaut est une première approche de l\'analyse de survie.'});
+// Cinquième base : la finance d'une mutuelle santé
+THEMES.push({id:'mutuelle',nom:'Mutuelle santé (finance)',build:'buildMutuelle',accroche:'La finance d\'une complémentaire santé fictive : formules, adhérents, cotisations, impayés et remboursements, de 2023 à 2025.',
+desc:{agences:['Les agences de la mutuelle',{agence_id:'Identifiant',ville:'Ville de l\'agence',region:'Région'}],
+formules:['Les formules de contrat',{formule_id:'Identifiant',nom:'Essentiel, Confort ou Premium',cotisation_mensuelle:'Cotisation mensuelle en euros',plafond_annuel:'Plafond annuel de remboursement en euros',taux_remboursement:'Part des frais remboursée, entre 0 et 1'}],
+adherents:['Les adhérents',{adherent_id:'Identifiant',sexe:'F ou H',annee_naissance:'Année de naissance',agence_id:'Agence (réf. agences)',formule_id:'Formule souscrite (réf. formules)',date_adhesion:'Date d\'adhésion',date_resiliation:'Date de résiliation, vide si toujours adhérent'}],
+cotisations:['Les cotisations mensuelles appelées',{cotisation_id:'Identifiant',adherent_id:'Adhérent (réf. adherents)',mois:'Mois appelé, au format AAAA-MM',montant:'Montant appelé en euros',statut:'payée, en retard ou impayée',date_paiement:'Date du paiement, vide si impayée'}],
+remboursements:['Les remboursements de soins',{remboursement_id:'Identifiant',adherent_id:'Adhérent (réf. adherents)',date_soin:'Date du soin',type_soin:'consultation, pharmacie, dentaire, optique ou hospitalisation',frais_reels:'Frais engagés en euros',montant_rembourse:'Montant remboursé par la mutuelle'}]},
+defis:[
+{n:1,t:'Les formules proposées',e:'Affiche le nom et la cotisation mensuelle de chaque formule, de la moins chère à la plus chère.',h:'ORDER BY cotisation_mensuelle.',s:"SELECT nom, cotisation_mensuelle\nFROM formules\nORDER BY cotisation_mensuelle;",o:1,x:'Une table de référence, triée.'},
+{n:1,t:'Les départs',e:'Combien d\'adhérents ont résilié leur contrat ?',h:'Une date de résiliation renseignée signale un départ.',s:"SELECT COUNT(*)\nFROM adherents\nWHERE date_resiliation IS NOT NULL;",x:'IS NOT NULL repère les valeurs renseignées.'},
+{n:1,t:'Les gros remboursements',e:'Combien de remboursements dépassent 1 000 euros ?',h:'WHERE montant_rembourse > 1000.',s:"SELECT COUNT(*)\nFROM remboursements\nWHERE montant_rembourse > 1000;",x:'Quelques gros sinistres pèsent lourd dans les comptes d\'un assureur.'},
+{n:1,t:'Les impayés de 2025',e:'Combien de cotisations de 2025 sont restées impayées ?',h:'mois LIKE \'2025%\' et statut = \'impayée\'.',s:"SELECT COUNT(*)\nFROM cotisations\nWHERE statut = 'impayée' AND mois LIKE '2025%';",x:'Le mois est stocké en texte AAAA-MM : LIKE \'2025%\' garde l\'année 2025.'},
+{n:1,t:'Les adhérents Premium',e:'Combien d\'adhérents ont souscrit la formule Premium (formule_id = 3) ?',h:'WHERE formule_id = 3.',s:"SELECT COUNT(*)\nFROM adherents\nWHERE formule_id = 3;",x:'Un filtre sur une clé étrangère.'},
+{n:2,t:'Les encaissements par année',e:'Affiche chaque année et le montant total des cotisations encaissées (payées ou en retard, mais pas impayées), par année croissante.',h:'substr(mois, 1, 4) extrait l\'année.',s:"SELECT substr(mois, 1, 4) AS annee, SUM(montant) AS encaisse\nFROM cotisations\nWHERE statut <> 'impayée'\nGROUP BY annee\nORDER BY annee;",o:1,x:'Une cotisation en retard finit par être payée : elle compte dans l\'encaissé.'},
+{n:2,t:'Les remboursements par type de soin',e:'Affiche chaque type de soin, le nombre de remboursements et le montant total remboursé arrondi à l\'euro, du montant le plus élevé au plus faible.',h:'Deux agrégats : COUNT et SUM.',s:"SELECT type_soin, COUNT(*) AS nombre, ROUND(SUM(montant_rembourse)) AS total\nFROM remboursements\nGROUP BY type_soin\nORDER BY total DESC;",o:1,x:'La pharmacie est fréquente mais peu chère, l\'hospitalisation rare mais coûteuse.'},
+{n:2,t:'Les statuts de paiement',e:'Affiche chaque statut de cotisation et son nombre, du plus fréquent au moins fréquent.',h:'GROUP BY statut.',s:"SELECT statut, COUNT(*) AS nombre\nFROM cotisations\nGROUP BY statut\nORDER BY nombre DESC;",o:1,x:'La répartition des statuts est le premier tableau de bord du recouvrement.'},
+{n:2,t:'Le taux de prise en charge',e:'Pour chaque type de soin, affiche la part des frais réels remboursée, en % arrondi à une décimale, de la plus forte à la plus faible.',h:'Rapport des sommes : SUM(montant_rembourse) / SUM(frais_reels).',s:"SELECT type_soin,\n  ROUND(100.0 * SUM(montant_rembourse) / SUM(frais_reels), 1) AS prise_en_charge\nFROM remboursements\nGROUP BY type_soin\nORDER BY prise_en_charge DESC;",o:1,x:'Le reste, c\'est le reste à charge de l\'adhérent.'},
+{n:2,t:'Les adhérents qui coûtent le plus',e:'Affiche les 10 adhérents les plus remboursés au total (adherent_id, total arrondi à l\'euro), du plus élevé au plus faible, puis par adherent_id.',h:'SUM par adherent_id, ORDER BY, LIMIT 10.',s:"SELECT adherent_id, ROUND(SUM(montant_rembourse)) AS total\nFROM remboursements\nGROUP BY adherent_id\nORDER BY total DESC, adherent_id\nLIMIT 10;",o:1,x:'Une petite part des assurés concentre souvent une grande part des dépenses.'},
+{n:3,t:'L\'encaissé par formule',e:'Affiche le nom de chaque formule et le total des cotisations encaissées (hors impayées), du plus élevé au plus faible.',h:'cotisations, adherents, formules.',s:"SELECT f.nom, SUM(c.montant) AS encaisse\nFROM cotisations c\nJOIN adherents a ON a.adherent_id = c.adherent_id\nJOIN formules f ON f.formule_id = a.formule_id\nWHERE c.statut <> 'impayée'\nGROUP BY f.nom\nORDER BY encaisse DESC;",o:1,x:'La cotisation ne connaît que son adhérent, et l\'adhérent connaît sa formule.'},
+{n:3,t:'Les remboursements par agence',e:'Affiche la ville de chaque agence et le total remboursé à ses adhérents, arrondi à l\'euro, du plus élevé au plus faible.',h:'remboursements, adherents, agences.',s:"SELECT g.ville, ROUND(SUM(r.montant_rembourse)) AS total\nFROM remboursements r\nJOIN adherents a ON a.adherent_id = r.adherent_id\nJOIN agences g ON g.agence_id = a.agence_id\nGROUP BY g.ville\nORDER BY total DESC;",o:1,x:'Deux jointures en chaîne.'},
+{n:3,t:'Les adhérents jamais remboursés',e:'Combien d\'adhérents n\'ont reçu aucun remboursement ?',h:'LEFT JOIN remboursements, puis IS NULL.',s:"SELECT COUNT(*)\nFROM adherents a\nLEFT JOIN remboursements r ON r.adherent_id = a.adherent_id\nWHERE r.remboursement_id IS NULL;",x:'Ils cotisent sans rien coûter : c\'est la mutualisation du risque.'},
+{n:3,t:'Les impayés par formule',e:'Pour chaque formule, affiche son nom et le pourcentage de cotisations impayées, arrondi à une décimale, du plus élevé au plus faible, puis par nom.',h:'AVG(CASE WHEN statut = \'impayée\' THEN 1 ELSE 0 END).',s:"SELECT f.nom,\n  ROUND(100.0 * AVG(CASE WHEN c.statut = 'impayée' THEN 1 ELSE 0 END), 1) AS pct_impayes\nFROM cotisations c\nJOIN adherents a ON a.adherent_id = c.adherent_id\nJOIN formules f ON f.formule_id = a.formule_id\nGROUP BY f.nom\nORDER BY pct_impayes DESC, f.nom;",o:1,x:'La moyenne d\'une indicatrice donne un taux.'},
+{n:3,t:'L\'âge par formule',e:'Pour chaque formule, affiche son nom et l\'âge moyen de ses adhérents en 2025, arrondi à une décimale, du plus âgé au plus jeune.',h:'Âge = 2025 - annee_naissance.',s:"SELECT f.nom, ROUND(AVG(2025 - a.annee_naissance), 1) AS age_moyen\nFROM adherents a\nJOIN formules f ON f.formule_id = a.formule_id\nGROUP BY f.nom\nORDER BY age_moyen DESC;",o:1,x:'Les plus âgés choisissent des formules plus couvrantes : c\'est l\'antisélection.'},
+{n:4,t:'Le ratio sinistres sur primes',e:'Pour 2025, affiche le nom de chaque formule et son ratio sinistres sur primes : total remboursé divisé par total encaissé, en % arrondi à une décimale. Trie par nom.',h:'Deux agrégats venant de deux tables : calcule chacun dans une sous-requête par formule, puis rapproche-les.',s:"WITH primes AS (\n  SELECT a.formule_id, SUM(c.montant) AS encaisse\n  FROM cotisations c\n  JOIN adherents a ON a.adherent_id = c.adherent_id\n  WHERE c.statut <> 'impayée' AND c.mois LIKE '2025%'\n  GROUP BY a.formule_id\n), sinistres AS (\n  SELECT a.formule_id, SUM(r.montant_rembourse) AS rembourse\n  FROM remboursements r\n  JOIN adherents a ON a.adherent_id = r.adherent_id\n  WHERE r.date_soin LIKE '2025%'\n  GROUP BY a.formule_id\n)\nSELECT f.nom, ROUND(100.0 * s.rembourse / p.encaisse, 1) AS ratio\nFROM formules f\nJOIN primes p ON p.formule_id = f.formule_id\nJOIN sinistres s ON s.formule_id = f.formule_id\nORDER BY f.nom;",o:1,x:'Joindre directement cotisations et remboursements multiplierait les lignes. Au-dessus de 100 %, la formule perd de l\'argent.'},
+{n:4,t:'Le cumul des encaissements',e:'Pour 2025, affiche chaque mois (AAAA-MM), le montant encaissé du mois (hors impayés) et le cumul depuis janvier.',h:'SUM(SUM(montant)) OVER (ORDER BY mois).',s:"SELECT mois, SUM(montant) AS encaisse,\n  SUM(SUM(montant)) OVER (ORDER BY mois) AS cumul\nFROM cotisations\nWHERE statut <> 'impayée' AND mois LIKE '2025%'\nGROUP BY mois\nORDER BY mois;",o:1,x:'La fenêtre additionne les totaux mensuels au fil de l\'année.'},
+{n:4,t:'Les remboursements d\'un mois sur l\'autre',e:'Pour 2025, affiche chaque mois (01 à 12), le total remboursé arrondi à l\'euro et la variation en % par rapport au mois précédent, arrondie à une décimale (vide pour janvier).',h:'LAG(total) OVER (ORDER BY mois).',s:"WITH m AS (\n  SELECT strftime('%m', date_soin) AS mois, ROUND(SUM(montant_rembourse)) AS total\n  FROM remboursements\n  WHERE date_soin LIKE '2025%'\n  GROUP BY mois\n)\nSELECT mois, total,\n  ROUND(100.0 * (total - LAG(total) OVER (ORDER BY mois)) / LAG(total) OVER (ORDER BY mois), 1) AS variation\nFROM m\nORDER BY mois;",o:1,x:'LAG lit le mois précédent. Pour janvier il n\'y en a pas, d\'où une valeur vide.'},
+{n:4,t:'L\'adhérent le plus remboursé de chaque agence',e:'Pour chaque agence, affiche la ville, l\'adherent_id le plus remboursé et son total arrondi à l\'euro. En cas d\'égalité, garde le plus petit adherent_id. Trie par ville.',h:'Total par adhérent, puis ROW_NUMBER par agence.',s:"WITH t AS (\n  SELECT g.ville, a.adherent_id, ROUND(SUM(r.montant_rembourse)) AS total,\n    ROW_NUMBER() OVER (PARTITION BY g.agence_id ORDER BY SUM(r.montant_rembourse) DESC, a.adherent_id) AS rang\n  FROM remboursements r\n  JOIN adherents a ON a.adherent_id = r.adherent_id\n  JOIN agences g ON g.agence_id = a.agence_id\n  GROUP BY g.agence_id, g.ville, a.adherent_id\n)\nSELECT ville, adherent_id, total\nFROM t\nWHERE rang = 1\nORDER BY ville;",o:1,x:'Le schéma habituel : agréger, classer dans chaque groupe, garder le rang 1.'},
+{n:4,t:'La fidélité par cohorte',e:'Pour chaque année d\'adhésion, affiche le nombre d\'adhérents et le pourcentage qui a résilié, arrondi à une décimale, par année croissante.',h:'substr(date_adhesion, 1, 4) définit la cohorte.',s:"SELECT substr(date_adhesion, 1, 4) AS cohorte, COUNT(*) AS adherents,\n  ROUND(100.0 * AVG(CASE WHEN date_resiliation IS NOT NULL THEN 1 ELSE 0 END), 1) AS pct_resilies\nFROM adherents\nGROUP BY cohorte\nORDER BY cohorte;",o:1,x:'Les cohortes anciennes ont eu plus de temps pour partir : on compare des durées d\'exposition différentes.'}]});
+THEMES.forEach(t=>t.defis.sort((a,b)=>a.n-b.n));
 
 </script>
 <script>
@@ -723,16 +551,14 @@ PY.banque.push(
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NIV=['','Repérer','Résumer','Croiser','Analyser'];
-const NIVD=['','filtrer, trier, sélectionner','regrouper et compter','fusionner les tables','fenêtres, découpages, tableaux croisés'];
-const KEY='atelier-python-sante-v1';
+const NIVD=['','filtrer et trier','compter et regrouper','relier les tables','sous-requêtes et fenêtres'];
+const KEY='atelier-sql-sante-v2';
 let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
-const THEMES=META.map(m=>Object.assign({},m,{defis:PY[m.id].slice().sort((a,b)=>a.n-b.n)}));
-let SQL=null,py=null,db=null,theme=THEMES[0],cur=-1,drafts={},busy=false,mpl=false;
-const builders={buildVille,buildHopital,buildTogo,buildPalu,buildMutuelle,buildBanque};
+let SQL=null,db=null,theme=THEMES[0],cur=-1,drafts={};
+const builders={buildVille,buildHopital,buildTogo,buildPalu,buildMutuelle};
 const id=(t,i)=>t.id+':'+i;
 const total=THEMES.reduce((a,t)=>a+t.defis.length,0);
-const TYP={INTEGER:'int',REAL:'float',TEXT:'str'};
 
 function progress(){
   const ok=Object.keys(done).length;$('nOk').textContent=ok;$('nTot').textContent=total;$('barI').style.width=(100*ok/total)+'%';
@@ -741,7 +567,7 @@ function progress(){
 }
 function list(){
   let h=`<button class="d sand" data-i="-1" aria-current="${cur===-1}"><i>›</i>Bac à sable</button>`;
-  for(let n=1;n<=4;n++){const ds=theme.defis.map((d,i)=>[d,i]).filter(x=>x[0].n===n);if(!ds.length)continue;
+  for(let n=1;n<=4;n++){const ds=theme.defis.map((d,i)=>[d,i]).filter(x=>x[0].n===n);
     const k=ds.filter(x=>done[id(theme,x[1])]).length;
     h+=`<div class="lvl">Niveau ${n} · ${NIV[n]} <small>${k} / ${ds.length}</small></div>`;
     h+=ds.map(([d,i])=>`<button class="d${done[id(theme,i)]?' ok':''}" data-i="${i}" aria-current="${cur===i}"><i>${done[id(theme,i)]?'✓':''}</i>${i+1}. ${esc(d.t)}</button>`).join('')}
@@ -756,93 +582,144 @@ function schema(){
     const rows=info.filter(c=>!f||t.includes(f)||c[1].toLowerCase().includes(f)||(cols[c[1]]||'').toLowerCase().includes(f));
     if(!rows.length)return'';
     return `<div class="tb"><button data-ins="${t}">${t}<small>${n.toLocaleString('fr-FR')} lignes</small></button><p>${esc(d)}</p><div class="cols">${rows.map(c=>
-      `<button data-ins="${c[1]}" title="${esc(cols[c[1]]||'')}"><code>${c[1]}</code><em>${TYP[c[2]]||c[2]}${fks[c[1]]?' · réf. '+fks[c[1]]:''}</em><span>${esc(cols[c[1]]||'')}</span></button>`).join('')}</div></div>`}).join('');
+      `<button data-ins="${c[1]}" title="${esc(cols[c[1]]||'')}"><code>${c[1]}</code><em>${(c[2]||'').toLowerCase()}${c[5]?' · clé':''}${fks[c[1]]?' · réf. '+fks[c[1]]:''}</em><span>${esc(cols[c[1]]||'')}</span></button>`).join('')}</div></div>`}).join('');
 }
-function clearRes(){$('resBody').innerHTML='<p class="empty">Lance ton code pour voir le résultat ici.</p>';$('resN').textContent='';$('out').hidden=true;$('img').hidden=true}
 function show(i){
   drafts[id(theme,cur)]=$('sql').value;cur=i;
   const d=theme.defis[i];
   $('sol').className='';$('msg').className='';$('msg').textContent='';
-  if(i<0){$('eTitre').textContent='Bac à sable · '+theme.nom;$('eTag').textContent='Exploration libre';$('eTxt').textContent=theme.accroche+' Écris le code que tu veux. Les graphiques matplotlib s\'affichent aussi.';
+  if(i<0){$('eTitre').textContent='Bac à sable · '+theme.nom;$('eTag').textContent='Exploration libre';$('eTxt').textContent=theme.accroche+' Écris n\'importe quelle requête pour explorer.';
     $('bChk').hidden=$('bHint').hidden=$('bSol').hidden=true;
-    const t0=Object.keys(theme.desc).slice(-1)[0];$('sql').value=drafts[id(theme,-1)]||`# Les tables sont déjà chargées : ${Object.keys(theme.desc).join(', ')}\n${t0}.head(10)`}
+    const t0=Object.keys(theme.desc)[0];$('sql').value=drafts[id(theme,-1)]||`SELECT *\nFROM ${t0}\nLIMIT 10;`}
   else{$('eTitre').textContent=(i+1)+'. '+d.t;$('eTag').textContent='Niveau '+d.n+' · '+NIV[d.n]+', '+NIVD[d.n]+(done[id(theme,i)]?' · réussi':'');$('eTxt').textContent=d.e+(d.o?' L\'ordre des lignes compte.':'');
-    $('bChk').hidden=$('bHint').hidden=$('bSol').hidden=false;$('sql').value=drafts[id(theme,i)]||'resultat = '}
-  clearRes();list();
+    $('bChk').hidden=$('bHint').hidden=$('bSol').hidden=false;$('sql').value=drafts[id(theme,i)]||''}
+  $('resBody').innerHTML='<p class="empty">Lance ta requête pour voir le résultat ici.</p>';$('resN').textContent='';
+  list();
 }
+function run(q){const r=db.exec(q);return r.length?r[r.length-1]:{columns:[],values:[]}}
 function render(r){
-  $('out').hidden=!r.sortie;$('out').textContent=r.sortie||'';
-  if(r.image){$('img').src='data:image/png;base64,'+r.image;$('img').hidden=false}else $('img').hidden=true;
-  const t=r.table;
-  if(!t){$('resN').textContent='';$('resBody').innerHTML=r.sortie||r.image?'':'<p class="empty">Le code s\'est exécuté sans renvoyer de valeur. Termine par le nom d\'un objet, ou range ta réponse dans resultat.</p>';return}
-  $('resN').textContent=t.n+' ligne'+(t.n>1?'s':'')+(t.n>500?', 500 affichées':'');
-  $('resBody').innerHTML=`<div class="tw"><table><thead><tr>${t.columns.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(v=>`<tr>${v.map(x=>x===null?'<td class="null">vide</td>':typeof x==='number'?`<td class="n">${esc(x.toLocaleString('fr-FR',{maximumFractionDigits:4}))}</td>`:`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  $('resN').textContent=r.values.length+' ligne'+(r.values.length>1?'s':'')+(r.values.length>500?', 500 affichées':'');
+  if(!r.columns.length){$('resBody').innerHTML='<p class="empty">La requête s\'est exécutée sans renvoyer de tableau.</p>';return}
+  $('resBody').innerHTML=`<div class="tw"><table><thead><tr>${r.columns.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${r.values.slice(0,500).map(v=>`<tr>${v.map(x=>x===null?'<td class="null">vide</td>':typeof x==='number'?`<td class="n">${esc(x.toLocaleString('fr-FR',{maximumFractionDigits:4}))}</td>`:`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 function say(t,c){$('msg').textContent=t;$('msg').className='on '+c;$('msg').style.whiteSpace='pre-wrap'}
-async function prepare(code){
-  if(!mpl&&/matplotlib|plt\./.test(code)){say('Chargement de matplotlib…','info');await py.loadPackage('matplotlib');py.runPython("import matplotlib\nmatplotlib.use('AGG')");mpl=true;$('msg').className=''}
+function proche(mot,noms){
+  const d=(a,b)=>{a=a.toLowerCase();b=b.toLowerCase();const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
+  let best=null,bd=99;for(const n of noms){const x=d(mot,n);if(x<bd){bd=x;best=n}}
+  return bd<=Math.max(2,Math.floor(mot.length/3))?best:null;
 }
-async function lancer(){
-  if(busy||!py)return;const code=$('sql').value;if(!code.trim()){say('Écris d\'abord du code.','info');return}
-  busy=true;$('bRun').textContent='Exécution…';
-  try{await prepare(code);const r=JSON.parse(py.globals.get('_executer')(code));
-    if(!r.ok){say('Erreur Python :\n'+r.erreur+(r.piste?'\n\nPiste : '+r.piste:''),'bad');$('msg').style.whiteSpace='pre-wrap';clearRes()}else{render(r)}}
-  catch(e){say('Erreur : '+e.message,'bad')}
-  busy=false;$('bRun').textContent='Lancer';
+function piste(msg){
+  const tables=Object.keys(theme.desc),cols=[...new Set(tables.flatMap(t=>db.exec(`PRAGMA table_info(${t})`)[0].values.map(v=>v[1])))];
+  const v=p=>p?` Voulais-tu dire « ${p} » ?`:'';let m;
+  if(m=msg.match(/no such column: ([\w.]+)/)){const n=m[1].split('.').pop(),p=proche(n,cols);
+    return `La colonne « ${n} » n'existe pas dans les tables de ta requête.${v(p)}`+(p?'':` Si c'est un texte, écris-le entre apostrophes simples, par exemple '${n}'.`)+(m[1].includes('.')?' Vérifie aussi que l\'alias avant le point correspond à une table de ton FROM ou de ton JOIN.':'')}
+  if(m=msg.match(/no such table: ([\w.]+)/)){const p=proche(m[1],tables);return `La table « ${m[1]} » n'existe pas.${v(p)} Les tables de cette base sont ${tables.join(', ')}.`}
+  if(m=msg.match(/ambiguous column name: ([\w.]+)/))return `La colonne « ${m[1]} » existe dans plusieurs tables de ta jointure. Précise laquelle avec l'alias, par exemple p.${m[1]}.`;
+  if(/misuse of aggregate|aggregate functions are not allowed/.test(msg))return 'Un agrégat (COUNT, SUM, AVG…) ne peut pas aller dans WHERE. Mets cette condition dans HAVING, après GROUP BY.';
+  if(m=msg.match(/no such function: (\w+)/))return `La fonction « ${m[1]} » n'existe pas en SQLite. Pour extraire l'année d'une date, utilise strftime('%Y', date). Pour une durée en jours, julianday(fin) - julianday(debut).`;
+  if(/incomplete input/.test(msg))return 'La requête est incomplète. Une parenthèse ou une apostrophe n\'est sans doute pas fermée.';
+  if(/unrecognized token/.test(msg))return 'Un caractère n\'est pas compris. Les textes s\'écrivent entre apostrophes simples, par exemple \'MSP\'. Une apostrophe dans un texte se double : \'l\'\'agence\'.';
+  if(m=msg.match(/near "([^"]+)": syntax error/)){const w=m[1].toUpperCase();
+    if(w==='FROM')return 'Erreur près de FROM. Il y a sans doute une virgule en trop juste avant FROM, après la dernière colonne du SELECT.';
+    if(['WHERE','GROUP','ORDER','HAVING','LIMIT'].includes(w))return `Erreur près de ${w}. Vérifie l'ordre des clauses : SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT.`;
+    return `Erreur de syntaxe près de « ${m[1]} ». Vérifie les virgules entre les colonnes, l'orthographe des mots-clés et les parenthèses.`}
+  if(/must appear in the GROUP BY|not an aggregate/.test(msg))return 'Toute colonne du SELECT qui n\'est pas dans un agrégat doit figurer dans le GROUP BY.';
+  return 'Relis la requête clause par clause. Tu peux lancer une version plus courte (sans le GROUP BY, par exemple) pour voir où ça coince.';
 }
-async function verifier(){
-  if(busy||!py)return;const d=theme.defis[cur],code=$('sql').value;
-  busy=true;$('bChk').textContent='Vérification…';$('msg').style.whiteSpace='';
-  try{await prepare(code);const r=JSON.parse(py.globals.get('_verifier')(code,d.s,d.o?1:0));
-    if(r.table||r.sortie||r.image)render(r);
-    const m={ok:'Bravo, c\'est juste. '+d.x,
-      absent:'Ton code tourne, mais la variable resultat n\'existe pas. Écris resultat = … pour ranger ta réponse.',
-      erreur:'Erreur Python : '+(r.erreur||'')+(r.piste?'\n\nPiste : '+r.piste:''),
-      colonnes:`Pas encore. Ton résultat a ${r.obtenu} colonne(s), il en faut ${r.attendu}. Une série compte ses étiquettes comme une colonne.`,
-      lignes:`Pas encore. Ton résultat a ${r.obtenu} ligne(s), il en faut ${r.attendu}.`,
-      ordre:'Les bonnes valeurs sont là, mais pas dans le bon ordre. Regarde ton sort_values.',
-      valeurs:'La forme est bonne, mais certaines valeurs diffèrent. Vérifie tes filtres, tes arrondis et tes fusions.'}[r.verdict];
-    if(r.verdict==='ok'){done[id(theme,cur)]=1;save();progress();list();$('eTag').textContent='Niveau '+d.n+' · '+NIV[d.n]+', '+NIVD[d.n]+' · réussi'}
-    say(m,r.verdict==='ok'?'good':'bad')}
-  catch(e){say('Erreur : '+e.message,'bad')}
-  busy=false;$('bChk').textContent='Vérifier';
+function lancer(){
+  const q=$('sql').value.trim();if(!q){say('Écris d\'abord une requête.','info');return null}
+  try{const r=run(q);render(r);return r}catch(e){say('Erreur SQL : '+e.message+'\n\nPiste : '+piste(e.message),'bad');$('resBody').innerHTML='';$('resN').textContent='';return null}
+}
+const norm=v=>v===null?'∅':typeof v==='number'?String(Math.round(v*100)/100):String(v);
+function verifier(){
+  const d=theme.defis[cur];const r=lancer();if(!r)return;
+  const s=run(d.s);
+  if(r.columns.length!==s.columns.length){say(`Pas encore. Ton résultat a ${r.columns.length} colonne(s), il en faut ${s.columns.length}.`,'bad');return}
+  if(r.values.length!==s.values.length){say(`Pas encore. Ton résultat a ${r.values.length} ligne(s), il en faut ${s.values.length}.`,'bad');return}
+  const a=r.values.map(x=>x.map(norm).join('|')),b=s.values.map(x=>x.map(norm).join('|'));
+  const same=(x,y)=>x.every((v,i)=>v===y[i]);
+  if(same(a,b)||(!d.o&&same([...a].sort(),[...b].sort()))){done[id(theme,cur)]=1;save();say('Bravo, c\'est juste. '+d.x,'good');progress();list();$('eTag').textContent='Niveau '+d.n+' · '+NIV[d.n]+', '+NIVD[d.n]+' · réussi';return}
+  if(d.o&&same([...a].sort(),[...b].sort())){say('Les bonnes lignes sont là, mais pas dans le bon ordre. Regarde ton ORDER BY.','bad');return}
+  say('Le nombre de lignes et de colonnes est bon, mais certaines valeurs diffèrent. Vérifie tes filtres, tes arrondis et tes jointures.','bad');
 }
 function charger(t){
   drafts[id(theme,cur)]=$('sql').value;theme=t;cur=-1;$('status').textContent='Construction de la base « '+t.nom+' »…';
   setTimeout(()=>{try{if(db)db.close();db=builders[t.build](SQL);
-    const data={};for(const tb of Object.keys(t.desc)){const r=db.exec(`SELECT * FROM ${tb}`)[0];data[tb]=[r.columns,r.values]}
-    py.globals.get('_charger')(JSON.stringify(data));
-    $('status').textContent='Base « '+t.nom+' » prête : '+Object.keys(t.desc).length+' DataFrames, '+t.defis.length+' défis, données fictives.';
+    $('status').textContent='Base « '+t.nom+' » prête : '+Object.keys(t.desc).length+' tables, '+t.defis.length+' défis, données fictives.';
     progress();schema();show(-1)}catch(e){$('status').textContent='Impossible de construire la base : '+e.message}},20);
 }
 
-$('themes').onclick=e=>{const b=e.target.closest('button[data-t]');if(b&&py)charger(THEMES.find(t=>t.id===b.dataset.t))};
+$('themes').onclick=e=>{const b=e.target.closest('button[data-t]');if(b)charger(THEMES.find(t=>t.id===b.dataset.t))};
 $('list').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)};
 $('tabs').onclick=e=>{const b=e.target.closest('button[data-ins]');if(!b)return;const ta=$('sql'),s=ta.selectionStart,w=b.dataset.ins;
   ta.value=ta.value.slice(0,s)+w+ta.value.slice(ta.selectionEnd);ta.focus();ta.selectionStart=ta.selectionEnd=s+w.length};
 $('q').oninput=schema;
-$('bRun').onclick=()=>{$('msg').className='';$('msg').style.whiteSpace='';lancer()};
+$('bRun').onclick=()=>{$('msg').className='';lancer()};
 $('bChk').onclick=verifier;
 $('bHint').onclick=()=>say('Indice : '+theme.defis[cur].h,'info');
 $('bSol').onclick=()=>{const d=theme.defis[cur];$('solCode').textContent=d.s;$('solTxt').textContent=d.x;$('sol').className='on';$('sol').scrollIntoView({block:'nearest'})};
-$('bReset').onclick=()=>py&&charger(theme);
+$('bReset').onclick=()=>charger(theme);
 $('bClear').onclick=()=>{done={};save();progress();list();say('Ta progression a été effacée.','info')};
-$('sql').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('msg').className='';lancer()}
-  if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const t=e.target,s=t.selectionStart;t.value=t.value.slice(0,s)+'    '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+4}};
+$('sql').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();cur<0?($('msg').className='',lancer()):lancer()}
+  if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();const t=e.target,s=t.selectionStart;t.value=t.value.slice(0,s)+'  '+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+2}};
 
-$('nTot').textContent=total;progress();
-(async()=>{
-  try{
-    if(typeof initSqlJs==='undefined'||typeof loadPyodide==='undefined')throw new Error('les bibliothèques n\'ont pas pu se charger. Vérifie ta connexion puis recharge la page');
-    SQL=await initSqlJs();
-    $('status').textContent='Démarrage de Python…';
-    py=await loadPyodide();
-    $('status').textContent='Chargement de pandas…';
-    await py.loadPackage('pandas');
-    py.runPython($('helper').textContent);
-    charger(THEMES[0]);
-  }catch(e){$('status').textContent='Python n\'a pas pu démarrer : '+e.message+'.'}
+$('nTot').textContent=total;
+if(typeof initSqlJs==='undefined'){$('status').textContent='Le moteur SQL n\'a pas pu se charger. Vérifie ta connexion puis recharge la page.'}
+else initSqlJs().then(S=>{SQL=S;charger(THEMES[0])}).catch(e=>{$('status').textContent='Le moteur SQL n\'a pas pu démarrer : '+e.message});
+}
+</script>
+
+<script>window.LANG='sql'</script>
+<script>
+{
+// Coloration syntaxique de l'éditeur et des solutions (SQL, Python ou R selon window.LANG)
+const LANG=window.LANG||'sql';
+const KW={
+sql:'select from where group by order having limit join left right inner outer on as and or not in is null distinct case when then else end with over partition between like desc asc exists union all cast rows preceding following current row insert update delete create table values set into',
+python:'def return if elif else for while in import from as and or not is none true false lambda with try except finally class pass break continue yield global',
+r:'function if else for while in repeat return next break true false null na na_integer_ na_real_ na_character_ inf nan library require'}[LANG].split(' ');
+const K=new Set(KW);
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const com=LANG==='sql'?'--[^\\n]*':'#[^\\n]*';
+const re=new RegExp(com+"|'(?:[^'\\\\]|\\\\.|'')*'?|\"(?:[^\"\\\\]|\\\\.)*\"?|\\b\\d+(?:\\.\\d+)?\\b|[A-Za-z_\\u00C0-\\u017F][\\w.\\u00C0-\\u017F]*|\\|>|%[^%\\s]*%|<-|[\\s\\S]",'g');
+function hl(code){
+  let out='';const toks=code.match(re)||[];
+  for(let i=0;i<toks.length;i++){const t=toks[i];
+    if((LANG==='sql'&&t.startsWith('--'))||(LANG!=='sql'&&t[0]==='#'))out+=`<span class="hc">${esc(t)}</span>`;
+    else if(t[0]==="'"||t[0]==='"')out+=`<span class="hs">${esc(t)}</span>`;
+    else if(/^\d/.test(t))out+=`<span class="hn">${esc(t)}</span>`;
+    else if(t==='|>'||t==='<-'||/^%.*%$/.test(t))out+=`<span class="ho">${esc(t)}</span>`;
+    else if(/^[A-Za-z_À-ſ]/.test(t)){
+      let j=i+1;while(toks[j]&&/^\s$/.test(toks[j]))j++;
+      if(K.has(t.toLowerCase()))out+=`<span class="hk">${esc(t)}</span>`;
+      else if(toks[j]==='(')out+=`<span class="hf">${esc(t)}</span>`;
+      else out+=esc(t);
+    }else out+=esc(t);
+  }
+  return out;
+}
+const st=document.createElement('style');
+st.textContent=`.edw{position:relative}
+.edw pre.hlv{position:absolute;inset:0;margin:0;border:0;border-radius:0;background:transparent;pointer-events:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word;font:15px/1.6 'JetBrains Mono',ui-monospace,monospace;padding:14px;color:var(--ink);tab-size:2}
+.edw textarea{position:relative;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--ink);white-space:pre-wrap;overflow-wrap:break-word}
+.edw textarea::selection{background:color-mix(in srgb,var(--acc) 30%,transparent)}
+.hk{color:light-dark(#15803d,#4ade80);font-weight:600}.hf{color:light-dark(#15803d,#4ade80)}
+.hs,.hn{color:light-dark(#b45309,#fbbf24)}.hc{color:light-dark(#6b7280,#9ca3af);font-style:italic}.ho{color:light-dark(#be185d,#f472b6)}
+#solCode{white-space:pre-wrap}`;
+document.head.appendChild(st);
+const ta=document.getElementById('sql'),sol=document.getElementById('solCode');
+const wrap=document.createElement('div');wrap.className='edw';ta.parentNode.insertBefore(wrap,ta);
+const pre=document.createElement('pre');pre.className='hlv';pre.setAttribute('aria-hidden','true');wrap.appendChild(pre);wrap.appendChild(ta);
+let last=null,lastSol=null;
+(function loop(){
+  if(ta.value!==last){last=ta.value;pre.innerHTML=hl(last)+'\n'}
+  if(pre.scrollTop!==ta.scrollTop)pre.scrollTop=ta.scrollTop;
+  if(sol&&sol.textContent!==lastSol&&!sol.dataset.hl){const t=sol.textContent;sol.innerHTML=hl(t);sol.dataset.hl='1';lastSol=sol.textContent}
+  requestAnimationFrame(loop);
 })();
+ta.addEventListener('scroll',()=>{pre.scrollTop=ta.scrollTop});
+// Quand une nouvelle solution est écrite par textContent, on la recolore
+new MutationObserver(()=>{if(sol.dataset.hl&&sol.textContent!==lastSol){delete sol.dataset.hl}}).observe(sol,{childList:true,characterData:true,subtree:true});
 }
 
 </script>
